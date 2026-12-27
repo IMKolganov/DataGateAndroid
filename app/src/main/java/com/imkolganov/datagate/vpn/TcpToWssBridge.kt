@@ -76,8 +76,8 @@ class TcpToWssBridge(
 
         val queue = java.util.concurrent.LinkedBlockingQueue<okio.ByteString>()
         val transportLostNotified = java.util.concurrent.atomic.AtomicBoolean(false)
-        val lastOutboundMs = AtomicLong(0L)
-        val lastInboundMs = AtomicLong(0L)
+        // Uptime excludes deep sleep and is unaffected by wall-clock adjustments.
+        val watchdog = BridgeReplyWatchdog()
         fun notifyTransportLost(reason: String) {
             BridgeTransportLoss.notifyOnce(transportLostNotified, { lostReason ->
                 VpnDebugLogger.w(TAG, "bridge.proto=tcp transport_lost: $lostReason")
@@ -100,7 +100,7 @@ class TcpToWssBridge(
                 )
             }
             override fun onMessage(webSocket: okhttp3.WebSocket, bytes: okio.ByteString) {
-                lastInboundMs.set(System.currentTimeMillis())
+                if (bytes.size > 0) watchdog.inbound()
                 queue.offer(bytes)
             }
             override fun onFailure(
@@ -162,12 +162,12 @@ class TcpToWssBridge(
                 while (true) {
                     val n = tcpIn.read(buf)
                     if (n <= 0) break
+                    watchdog.outbound(android.os.SystemClock.uptimeMillis())
                     val accepted = ws.send(buf.toByteString(0, n))
                     if (BridgeTransportLoss.shouldTreatSendRejectedAsTransportLost(accepted)) {
                         notifyTransportLost(BridgeTransportLoss.formatSendRejectedReason())
                         break
                     }
-                    lastOutboundMs.set(System.currentTimeMillis())
                 }
             } catch (_: Throwable) {
             } finally {
@@ -188,11 +188,9 @@ class TcpToWssBridge(
                         continue
                     }
 
-                    val now = System.currentTimeMillis()
-                    val outbound = lastOutboundMs.get()
-                    val inbound = lastInboundMs.get()
-                    if (BridgeIdleProbePolicy.shouldDeclareStall(outbound, inbound, now)) {
-                        notifyTransportLost(BridgeIdleProbePolicy.formatIdleReason(now - outbound))
+                    val stalled = watchdog.stalledFor(android.os.SystemClock.uptimeMillis())
+                    if (stalled != null) {
+                        notifyTransportLost(BridgeIdleProbePolicy.formatIdleReason(stalled))
                         break
                     }
                 }

@@ -71,6 +71,11 @@ object VpnServerConnectPolicy {
         return ManualServerResolve.NotAvailable
     }
 
+    internal fun recoveryCandidates(items: List<OpenVpnServerWithStatusV2Item>) =
+        items.filter { !it.server.isDisabled && it.server.id > 0 }.mapNotNull { candidateOrNull(it, false) }
+            .distinctBy { it.serverId }
+            .sortedWith(compareBy<BestServerResult> { it.countConnectedClients }.thenBy { it.serverId })
+
     private fun candidateOrNull(
         row: OpenVpnServerWithStatusV2Item,
         ignoreQuotaPlanChecks: Boolean,

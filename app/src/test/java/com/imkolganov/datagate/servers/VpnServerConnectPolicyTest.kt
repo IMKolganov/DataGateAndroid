@@ -14,6 +14,16 @@ import org.junit.Test
  * backend HTTP 400 on create is only a safety net.
  */
 class VpnServerConnectPolicyTest {
+    @Test
+    fun recoveryRequiresCurrentAccessAndUniqueOnlineCandidates() {
+        val ok = row(id = 1, name = "allowed", clients = 1, accessible = true)
+        val rows = listOf(ok, ok, ok.copy(server = ok.server.copy(id = 2, isDisabled = true)),
+            ok.copy(server = ok.server.copy(id = 3, isDeleted = true)),
+            ok.copy(server = ok.server.copy(id = 4, isAccessibleForUserQuotaPlan = false)),
+            ok.copy(server = ok.server.copy(id = 5, isOnline = false)))
+        assertEquals(listOf(1), VpnServerConnectPolicy.recoveryCandidates(rows).map { it.serverId })
+    }
+
 
     @Test
     fun pickBestServer_skipsQuotaBlockedEvenIfLeastLoaded() {

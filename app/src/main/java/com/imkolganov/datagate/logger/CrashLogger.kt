@@ -84,17 +84,17 @@ class CrashLogger(private val context: Context) {
         val processName = getProcessNameCompat(context)
 
         val text = buildString {
-            appendLine("timestamp_utc=$ts")
-            appendLine("process=$processName")
-            appendLine("thread=${thread.name}")
-            appendLine("sdk=${Build.VERSION.SDK_INT}")
-            appendLine("device=${Build.MANUFACTURER} ${Build.MODEL}")
-            appendLine("app_version=${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
-            appendLine("kind=$kind")
-            appendLine("exception=${throwable::class.java.name}")
-            appendLine("message=${throwable.message ?: ""}")
+            appendCrashField("timestamp_utc", ts)
+            appendCrashField("process", processName)
+            appendCrashField("thread", thread.name)
+            appendCrashField("sdk", Build.VERSION.SDK_INT.toString())
+            appendCrashField("device", "${Build.MANUFACTURER} ${Build.MODEL}")
+            appendCrashField("app_version", "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+            appendCrashField("kind", kind)
+            appendCrashField("exception", throwable::class.java.name)
+            appendCrashField("message", throwable.message)
             if (extras.isNotEmpty()) {
-                extras.forEach { (k, v) -> appendLine("$k=$v") }
+                extras.forEach { (k, v) -> appendCrashField(k, v) }
             }
             appendLine()
             appendLine(stack)
