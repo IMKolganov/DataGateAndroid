@@ -91,6 +91,12 @@
     <string name="theme_light">Licht</string>
     <string name="theme_dark">Donker</string>
     <string name="theme_system">Systeem</string>
+    <string name="theme_new_year">Nieuwjaarsthema</string>
+    <string name="theme_new_year_subtitle">Wordt automatisch ingeschakeld in december, januari en februari</string>
+    <string name="new_year_off_title">Geen feeststemming?</string>
+    <string name="new_year_off_text">Geen sneeuw, geen ballen.</string>
+    <string name="new_year_off_keep">Uit laten</string>
+    <string name="new_year_off_restore">Feest terughalen</string>
     <string name="settings_device">Apparaat</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">Laden…</string>

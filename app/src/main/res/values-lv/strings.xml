@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Jaungada motīvs</string>
+    <string name="theme_new_year_subtitle">Automātiski ieslēdzas decembrī, janvārī un februārī</string>
+    <string name="new_year_off_title">Nav svētku noskaņas?</string>
+    <string name="new_year_off_text">Ne sniega, ne bumbu.</string>
+    <string name="new_year_off_keep">Atstāt izslēgtu</string>
+    <string name="new_year_off_restore">Atgriezt svētkus</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>

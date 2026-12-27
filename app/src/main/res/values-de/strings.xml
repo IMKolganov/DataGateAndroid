@@ -91,6 +91,12 @@
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Neujahrsdesign</string>
+    <string name="theme_new_year_subtitle">Wird im Dezember, Januar und Februar automatisch aktiviert</string>
+    <string name="new_year_off_title">Keine Feierlaune?</string>
+    <string name="new_year_off_text">Kein Schnee, keine Kugeln.</string>
+    <string name="new_year_off_keep">Aus lassen</string>
+    <string name="new_year_off_restore">Fest zurückholen</string>
     <string name="settings_device">Gerät</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">Laden…</string>

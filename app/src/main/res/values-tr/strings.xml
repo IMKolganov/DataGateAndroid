@@ -91,6 +91,12 @@
     <string name="theme_light">Açık</string>
     <string name="theme_dark">Koyu</string>
     <string name="theme_system">Sistem</string>
+    <string name="theme_new_year">Yılbaşı teması</string>
+    <string name="theme_new_year_subtitle">Aralık, ocak ve şubat aylarında otomatik açılır</string>
+    <string name="new_year_off_title">Kutlama havasında değil misin?</string>
+    <string name="new_year_off_text">Ne kar var ne süs topu.</string>
+    <string name="new_year_off_keep">Kapalı kalsın</string>
+    <string name="new_year_off_restore">Bayramı geri getir</string>
     <string name="settings_device">Cihaz</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">Yükleniyor…</string>

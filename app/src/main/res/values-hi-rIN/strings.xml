@@ -91,6 +91,12 @@
     <string name="theme_light">लाइट</string>
     <string name="theme_dark">डार्क</string>
     <string name="theme_system">सिस्टम</string>
+    <string name="theme_new_year">नए साल की थीम</string>
+    <string name="theme_new_year_subtitle">दिसंबर, जनवरी और फ़रवरी में अपने-आप चालू होती है</string>
+    <string name="new_year_off_title">जश्न का मन नहीं?</string>
+    <string name="new_year_off_text">न बर्फ़, न सजावटी गेंदें।</string>
+    <string name="new_year_off_keep">बंद ही रहने दें</string>
+    <string name="new_year_off_restore">त्योहार वापस लाएँ</string>
     <string name="settings_device">डिवाइस</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">लोड हो रहा है…</string>

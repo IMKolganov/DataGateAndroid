@@ -91,6 +91,12 @@
     <string name="theme_light">Terang</string>
     <string name="theme_dark">Gelap</string>
     <string name="theme_system">Sistem</string>
+    <string name="theme_new_year">Tema Tahun Baru</string>
+    <string name="theme_new_year_subtitle">Aktif otomatis pada Desember, Januari, dan Februari</string>
+    <string name="new_year_off_title">Sedang tidak ingin merayakan?</string>
+    <string name="new_year_off_text">Tanpa salju, tanpa bola hias.</string>
+    <string name="new_year_off_keep">Biarkan mati</string>
+    <string name="new_year_off_restore">Kembalikan suasana pesta</string>
     <string name="settings_device">Perangkat</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">Memuat…</string>

@@ -91,6 +91,12 @@
     <string name="theme_light">สว่าง</string>
     <string name="theme_dark">มืด</string>
     <string name="theme_system">ระบบ</string>
+    <string name="theme_new_year">ธีมปีใหม่</string>
+    <string name="theme_new_year_subtitle">เปิดอัตโนมัติในเดือนธันวาคม มกราคม และกุมภาพันธ์</string>
+    <string name="new_year_off_title">ไม่มีอารมณ์ฉลองหรือ</string>
+    <string name="new_year_off_text">ไม่มีหิมะ ไม่มีลูกบอลประดับ</string>
+    <string name="new_year_off_keep">ปิดไว้แบบนี้</string>
+    <string name="new_year_off_restore">เอาเทศกาลกลับมา</string>
     <string name="settings_device">อุปกรณ์</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">กำลังโหลด…</string>

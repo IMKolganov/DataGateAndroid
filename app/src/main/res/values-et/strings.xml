@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Uusaastateema</string>
+    <string name="theme_new_year_subtitle">Lülitub automaatselt sisse detsembris, jaanuaris ja veebruaris</string>
+    <string name="new_year_off_title">Pole pidutuju?</string>
+    <string name="new_year_off_text">Ei lund ega kuuseehteid.</string>
+    <string name="new_year_off_keep">Jäta välja</string>
+    <string name="new_year_off_restore">Too pidu tagasi</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>

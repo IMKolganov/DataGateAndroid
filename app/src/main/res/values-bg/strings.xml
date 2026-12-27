@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Новогодишна тема</string>
+    <string name="theme_new_year_subtitle">Включва се автоматично през декември, януари и февруари</string>
+    <string name="new_year_off_title">Без празник?</string>
+    <string name="new_year_off_text">Нито сняг, нито играчки.</string>
+    <string name="new_year_off_keep">Остави така</string>
+    <string name="new_year_off_restore">Върни празника</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>

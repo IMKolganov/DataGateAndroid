@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Naujųjų metų tema</string>
+    <string name="theme_new_year_subtitle">Automatiškai įsijungia gruodį, sausį ir vasarį</string>
+    <string name="new_year_off_title">Ne šventinė nuotaika?</string>
+    <string name="new_year_off_text">Nei sniego, nei žaisliukų.</string>
+    <string name="new_year_off_keep">Palikti išjungtą</string>
+    <string name="new_year_off_restore">Grąžinti šventę</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>

@@ -7,4 +7,7 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
+    <!-- Splash screen while the holiday look is on; see values-v31. -->
+    <style name="Theme.DataGateAndroid.NewYearSplash" />
+
 </resources>

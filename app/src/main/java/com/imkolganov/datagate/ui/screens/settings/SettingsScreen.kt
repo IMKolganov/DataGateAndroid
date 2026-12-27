@@ -1,5 +1,8 @@
 package com.imkolganov.datagate.ui.screens.settings
 
+import com.imkolganov.datagate.ui.theme.newYearHat
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.imkolganov.datagate.ui.theme.NewYearGrumpDialog
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -119,6 +122,8 @@ fun SettingsScreen(
     onLogout: () -> Unit,
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    newYearThemeEnabled: Boolean = true,
+    onNewYearThemeEnabledChange: (Boolean) -> Unit = {},
     appLocale: AppLocale,
     onAppLocaleChange: (AppLocale) -> Unit,
     primaryFocusRequester: androidx.compose.ui.focus.FocusRequester? = null,
@@ -291,6 +296,16 @@ fun SettingsScreen(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+                var showNewYearGrump by rememberSaveable { mutableStateOf(false) }
+                if (showNewYearGrump) {
+                    NewYearGrumpDialog(
+                        onKeepOff = { showNewYearGrump = false },
+                        onRestore = {
+                            showNewYearGrump = false
+                            onNewYearThemeEnabledChange(true)
+                        }
+                    )
+                }
                 Text(stringResource(R.string.settings_appearance), style = MaterialTheme.typography.titleMedium)
                 Text(
                     stringResource(R.string.settings_appearance_subtitle),
@@ -316,6 +331,27 @@ fun SettingsScreen(
                         selected = themeMode == ThemeMode.SYSTEM,
                         onClick = { onThemeModeChange(ThemeMode.SYSTEM) },
                         label = { Text(stringResource(R.string.theme_system)) }
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(stringResource(R.string.theme_new_year), style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            stringResource(R.string.theme_new_year_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = newYearThemeEnabled,
+                        onCheckedChange = { enabled ->
+                            onNewYearThemeEnabledChange(enabled)
+                            showNewYearGrump = !enabled
+                        }
                     )
                 }
             }
@@ -1962,6 +1998,7 @@ private fun SessionLogoutCard(
             Button(
                 onClick = { showLogoutConfirm = true },
                 modifier = Modifier
+                    .newYearHat()
                     .fillMaxWidth()
                     .then(
                         if (primaryFocusRequester != null) {

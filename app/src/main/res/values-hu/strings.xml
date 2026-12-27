@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Újévi téma</string>
+    <string name="theme_new_year_subtitle">Decemberben, januárban és februárban automatikusan bekapcsol</string>
+    <string name="new_year_off_title">Nincs ünnepi kedv?</string>
+    <string name="new_year_off_text">Se hó, se gömbdísz.</string>
+    <string name="new_year_off_keep">Maradjon kikapcsolva</string>
+    <string name="new_year_off_restore">Jöjjön vissza az ünnep</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>

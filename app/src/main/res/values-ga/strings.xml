@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Téama na hAthbhliana</string>
+    <string name="theme_new_year_subtitle">Cuirtear ar siúl go huathoibríoch é i mí na Nollag, Eanáir agus Feabhra</string>
+    <string name="new_year_off_title">Gan fonn ceiliúrtha?</string>
+    <string name="new_year_off_text">Gan sneachta, gan maisiúcháin.</string>
+    <string name="new_year_off_keep">Fág múchta é</string>
+    <string name="new_year_off_restore">Tabhair ar ais an fhéile</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>

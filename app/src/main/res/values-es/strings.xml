@@ -91,6 +91,12 @@
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
     <string name="theme_system">Sistema</string>
+    <string name="theme_new_year">Tema de Año Nuevo</string>
+    <string name="theme_new_year_subtitle">Se activa automáticamente en diciembre, enero y febrero</string>
+    <string name="new_year_off_title">¿Sin ganas de fiesta?</string>
+    <string name="new_year_off_text">Ni nieve ni bolas.</string>
+    <string name="new_year_off_keep">Dejar apagado</string>
+    <string name="new_year_off_restore">Recuperar la fiesta</string>
     <string name="settings_device">Dispositivo</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">Cargando…</string>

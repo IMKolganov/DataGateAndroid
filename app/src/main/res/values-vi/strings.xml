@@ -91,6 +91,12 @@
     <string name="theme_light">Sáng</string>
     <string name="theme_dark">Tối</string>
     <string name="theme_system">Hệ thống</string>
+    <string name="theme_new_year">Giao diện năm mới</string>
+    <string name="theme_new_year_subtitle">Tự động bật vào tháng 12, tháng 1 và tháng 2</string>
+    <string name="new_year_off_title">Không có hứng đón Tết?</string>
+    <string name="new_year_off_text">Không tuyết, không quả châu.</string>
+    <string name="new_year_off_keep">Cứ để tắt</string>
+    <string name="new_year_off_restore">Đưa không khí lễ hội trở lại</string>
     <string name="settings_device">Thiết bị</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">Đang tải…</string>
