@@ -4,6 +4,8 @@ import OvpnApiClient
 import XrayClientLinksApiClient
 import android.app.Activity
 import android.content.Context
+import com.imkolganov.datagate.apps.InstalledAppsApi
+import com.imkolganov.datagate.apps.InstalledAppsSync
 import com.imkolganov.datagate.auth.SharedPrefsTokenStore
 import com.imkolganov.datagate.auth.TokenStore
 import com.imkolganov.datagate.auth.getAuthInfo
@@ -53,6 +55,13 @@ class AppGraph(
     val quotaPlanApi: QuotaPlanApi = QuotaPlanApi(http = httpAuth)
 
     val freeTierApi: FreeTierApi = FreeTierApi(http = httpAuth)
+
+    val installedAppsSync: InstalledAppsSync =
+        InstalledAppsSync(
+            context = appContext,
+            api = InstalledAppsApi(http = httpAuth),
+            userId = { tokenStore.getAuthInfo().userId?.toString() },
+        )
 
     val ovpnApi: OvpnApiClient =
         OvpnApiClient(

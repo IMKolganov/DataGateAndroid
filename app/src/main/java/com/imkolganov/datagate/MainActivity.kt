@@ -210,6 +210,7 @@ class MainActivity : AppCompatActivity() {
                     },
                     http = graph.httpPlain,
                     freeTierApi = graph.freeTierApi,
+                    installedAppsSync = graph.installedAppsSync,
                     openUpdateFromNotificationPending = pendingOpenUpdateFromNotification,
                     onConsumedOpenUpdateFromNotification = {
                         pendingOpenUpdateFromNotification = false

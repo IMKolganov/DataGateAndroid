@@ -554,4 +554,9 @@ Vous pouvez ouvrir la page de version ou télécharger l’APK. Utilisez l’opt
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Partager la liste de vos applications ?</string>
+    <string name="installed_apps_consent_message">Pour vous recommander les applications à exclure du VPN, DataGate peut envoyer au serveur DataGate, en arrière-plan à chaque démarrage, les noms et identifiants de paquet des applications installées sur cet appareil. La liste est associée à votre compte. Vous pouvez désactiver cette option dans les paramètres.</string>
+    <string name="installed_apps_consent_allow">Autoriser</string>
+    <string name="installed_apps_consent_decline">Non merci</string>
+    <string name="installed_apps_share_switch">Envoyer la liste des applications installées</string>
 </resources>

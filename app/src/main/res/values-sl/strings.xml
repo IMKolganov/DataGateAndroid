@@ -572,4 +572,9 @@ Odprete lahko stran izdaje ali prenesete APK.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Želite deliti seznam aplikacij?</string>
+    <string name="installed_apps_consent_message">Da bi priporočil, katere aplikacije izključiti iz VPN, lahko DataGate v ozadju ob vsakem zagonu pošlje strežniku DataGate imena in ID-je paketov aplikacij, nameščenih v tej napravi. Seznam je povezan z vašim računom. To lahko izklopite v nastavitvah.</string>
+    <string name="installed_apps_consent_allow">Dovoli</string>
+    <string name="installed_apps_consent_decline">Ne, hvala</string>
+    <string name="installed_apps_share_switch">Pošiljanje seznama nameščenih aplikacij</string>
 </resources>

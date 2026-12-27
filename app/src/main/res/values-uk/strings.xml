@@ -569,4 +569,9 @@
     <string name="profiles_error_not_found">Профіль не знайдено</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Неможливо підключитися до профілю Xray «%1$s» у цій версії застосунку.</string>
+    <string name="installed_apps_consent_title">Передавати список застосунків?</string>
+    <string name="installed_apps_consent_message">Щоб підказувати, які застосунки виключити з VPN, DataGate може у фоні під час кожного запуску надсилати на сервер DataGate назви та ідентифікатори пакетів застосунків, установлених на цьому пристрої. Список прив’язаний до вашого облікового запису. Це можна вимкнути в налаштуваннях.</string>
+    <string name="installed_apps_consent_allow">Дозволити</string>
+    <string name="installed_apps_consent_decline">Не потрібно</string>
+    <string name="installed_apps_share_switch">Надсилати список застосунків</string>
 </resources>
