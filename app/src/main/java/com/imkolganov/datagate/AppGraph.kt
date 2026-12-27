@@ -6,6 +6,8 @@ import android.app.Activity
 import android.content.Context
 import com.imkolganov.datagate.apps.InstalledAppsApi
 import com.imkolganov.datagate.apps.InstalledAppsSync
+import com.imkolganov.datagate.apps.RecommendedBypassApi
+import com.imkolganov.datagate.apps.RecommendedBypassSync
 import com.imkolganov.datagate.auth.SharedPrefsTokenStore
 import com.imkolganov.datagate.auth.TokenStore
 import com.imkolganov.datagate.auth.getAuthInfo
@@ -62,6 +64,9 @@ class AppGraph(
             api = InstalledAppsApi(http = httpAuth),
             userId = { tokenStore.getAuthInfo().userId?.toString() },
         )
+
+    val recommendedBypassSync: RecommendedBypassSync =
+        RecommendedBypassSync(context = appContext, api = RecommendedBypassApi(http = httpAuth))
 
     val ovpnApi: OvpnApiClient =
         OvpnApiClient(

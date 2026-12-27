@@ -559,4 +559,6 @@
     <string name="installed_apps_consent_allow">許可する</string>
     <string name="installed_apps_consent_decline">許可しない</string>
     <string name="installed_apps_share_switch">インストール済みアプリの一覧を送信</string>
+    <string name="recommended_bypass_switch">おすすめの除外設定</string>
+    <string name="recommended_bypass_summary">VPN 経由では正しく動作しにくいアプリは自動的に除外に追加され、直接接続します。</string>
 </resources>

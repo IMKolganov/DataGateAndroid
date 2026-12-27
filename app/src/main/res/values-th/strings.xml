@@ -559,4 +559,6 @@
     <string name="installed_apps_consent_allow">อนุญาต</string>
     <string name="installed_apps_consent_decline">ไม่ ขอบคุณ</string>
     <string name="installed_apps_share_switch">ส่งรายการแอปที่ติดตั้ง</string>
+    <string name="recommended_bypass_switch">ข้อยกเว้นที่แนะนำ</string>
+    <string name="recommended_bypass_summary">แอปที่ทำงานผ่าน VPN ได้ไม่ดีจะถูกเพิ่มในข้อยกเว้นโดยอัตโนมัติและเชื่อมต่อโดยตรง</string>
 </resources>

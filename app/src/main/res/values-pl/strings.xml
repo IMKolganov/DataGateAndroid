@@ -559,4 +559,6 @@ Możesz otworzyć stronę wydania lub pobrać APK.</string>
     <string name="installed_apps_consent_allow">Zezwól</string>
     <string name="installed_apps_consent_decline">Nie, dziękuję</string>
     <string name="installed_apps_share_switch">Wysyłaj listę zainstalowanych aplikacji</string>
+    <string name="recommended_bypass_switch">Zalecane wykluczenia</string>
+    <string name="recommended_bypass_summary">Aplikacje, które źle działają przez VPN, są automatycznie dodawane do wykluczeń i łączą się bezpośrednio.</string>
 </resources>

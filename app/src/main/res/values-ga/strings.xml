@@ -577,4 +577,6 @@ Is féidir leat leathanach an eisiúna a oscailt nó an APK a íoslódáil.</str
     <string name="installed_apps_consent_allow">Ceadaigh</string>
     <string name="installed_apps_consent_decline">Níor mhaith</string>
     <string name="installed_apps_share_switch">Seol liosta na n-aipeanna suiteáilte</string>
+    <string name="recommended_bypass_switch">Eisiaimh mholta</string>
+    <string name="recommended_bypass_summary">Cuirtear aipeanna nach n-oibríonn go maith trí VPN leis na heisiaimh go huathoibríoch agus ceanglaíonn siad go díreach.</string>
 </resources>

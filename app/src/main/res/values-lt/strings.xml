@@ -577,4 +577,6 @@ Galite atidaryti leidimo puslapį arba atsisiųsti APK.</string>
     <string name="installed_apps_consent_allow">Leisti</string>
     <string name="installed_apps_consent_decline">Ne, ačiū</string>
     <string name="installed_apps_share_switch">Siųsti įdiegtų programų sąrašą</string>
+    <string name="recommended_bypass_switch">Rekomenduojamos išimtys</string>
+    <string name="recommended_bypass_summary">Programos, kurios prastai veikia per VPN, automatiškai įtraukiamos į išimtis ir jungiasi tiesiogiai.</string>
 </resources>

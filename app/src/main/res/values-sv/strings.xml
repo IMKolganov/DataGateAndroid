@@ -577,4 +577,6 @@ Du kan öppna versionssidan eller ladda ner APK:n.</string>
     <string name="installed_apps_consent_allow">Tillåt</string>
     <string name="installed_apps_consent_decline">Nej tack</string>
     <string name="installed_apps_share_switch">Skicka listan över installerade appar</string>
+    <string name="recommended_bypass_switch">Rekommenderade undantag</string>
+    <string name="recommended_bypass_summary">Appar som fungerar dåligt via VPN läggs automatiskt till bland undantagen och ansluter direkt.</string>
 </resources>

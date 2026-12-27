@@ -587,4 +587,6 @@
     <string name="installed_apps_consent_allow">Allow</string>
     <string name="installed_apps_consent_decline">No thanks</string>
     <string name="installed_apps_share_switch">Send installed apps list</string>
+    <string name="recommended_bypass_switch">Recommended exclusions</string>
+    <string name="recommended_bypass_summary">Apps that work poorly over VPN are added to the exclusions automatically and connect directly.</string>
 </resources>

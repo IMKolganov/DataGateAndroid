@@ -559,4 +559,6 @@
     <string name="installed_apps_consent_allow">अनुमति दें</string>
     <string name="installed_apps_consent_decline">नहीं, धन्यवाद</string>
     <string name="installed_apps_share_switch">इंस्टॉल ऐप्स की सूची भेजें</string>
+    <string name="recommended_bypass_switch">सुझाए गए अपवाद</string>
+    <string name="recommended_bypass_summary">VPN पर ठीक से न चलने वाले ऐप अपने आप अपवादों में जोड़ दिए जाते हैं और सीधे कनेक्ट होते हैं।</string>
 </resources>

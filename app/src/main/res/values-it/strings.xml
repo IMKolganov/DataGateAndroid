@@ -559,4 +559,6 @@ Puoi aprire la pagina della release o scaricare l’APK.</string>
     <string name="installed_apps_consent_allow">Consenti</string>
     <string name="installed_apps_consent_decline">No, grazie</string>
     <string name="installed_apps_share_switch">Invia l\'elenco delle app installate</string>
+    <string name="recommended_bypass_switch">Esclusioni consigliate</string>
+    <string name="recommended_bypass_summary">Le app che funzionano male tramite VPN vengono aggiunte automaticamente alle esclusioni e si connettono direttamente.</string>
 </resources>

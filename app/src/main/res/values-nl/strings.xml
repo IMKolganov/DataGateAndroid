@@ -559,4 +559,6 @@ Je kunt de releasepagina openen of de APK downloaden.</string>
     <string name="installed_apps_consent_allow">Toestaan</string>
     <string name="installed_apps_consent_decline">Nee, bedankt</string>
     <string name="installed_apps_share_switch">Lijst met geïnstalleerde apps verzenden</string>
+    <string name="recommended_bypass_switch">Aanbevolen uitzonderingen</string>
+    <string name="recommended_bypass_summary">Apps die slecht werken via VPN worden automatisch aan de uitzonderingen toegevoegd en maken rechtstreeks verbinding.</string>
 </resources>

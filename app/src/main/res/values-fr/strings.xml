@@ -559,4 +559,6 @@ Vous pouvez ouvrir la page de version ou télécharger l’APK. Utilisez l’opt
     <string name="installed_apps_consent_allow">Autoriser</string>
     <string name="installed_apps_consent_decline">Non merci</string>
     <string name="installed_apps_share_switch">Envoyer la liste des applications installées</string>
+    <string name="recommended_bypass_switch">Exclusions recommandées</string>
+    <string name="recommended_bypass_summary">Les applications qui fonctionnent mal avec un VPN sont ajoutées automatiquement aux exclusions et se connectent directement.</string>
 </resources>

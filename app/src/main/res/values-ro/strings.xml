@@ -577,4 +577,6 @@ Poți deschide pagina versiunii sau descărca APK-ul.</string>
     <string name="installed_apps_consent_allow">Permite</string>
     <string name="installed_apps_consent_decline">Nu, mulțumesc</string>
     <string name="installed_apps_share_switch">Trimite lista aplicațiilor instalate</string>
+    <string name="recommended_bypass_switch">Excluderi recomandate</string>
+    <string name="recommended_bypass_summary">Aplicațiile care funcționează prost prin VPN sunt adăugate automat la excluderi și se conectează direct.</string>
 </resources>
