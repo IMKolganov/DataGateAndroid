@@ -1,5 +1,10 @@
 package com.imkolganov.datagate.ui.theme
 
+import androidx.compose.ui.platform.LocalContext
+import android.provider.Settings
+import android.os.PowerManager
+import android.content.Context
+import android.app.ActivityManager
 import androidx.compose.foundation.Canvas
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -15,6 +20,49 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import kotlin.math.sin
 import kotlin.random.Random
+
+/** A "3 GB" device reports a bit less than that; a "6 GB" one likewise. */
+private const val WEAK_RAM_BYTES = 2_500_000_000L
+private const val STRONG_RAM_BYTES = 5_000_000_000L
+private const val WEAK_CORES = 4
+private const val STRONG_CORES = 8
+
+/** How often the snow is redrawn. Slow snow looks fine at 30 frames a second. */
+enum class SnowRate(val minFrameNanos: Long) {
+    /** Battery saver or system animations switched off: keep the colors, drop the snow. */
+    OFF(0),
+    LOW(33_000_000),
+    MEDIUM(16_000_000),
+    /** Every frame the display offers. */
+    FULL(0),
+}
+
+fun snowRate(
+    lowRamDevice: Boolean,
+    totalRamBytes: Long,
+    cores: Int,
+    powerSave: Boolean,
+    animationsOff: Boolean,
+): SnowRate = when {
+    powerSave || animationsOff -> SnowRate.OFF
+    lowRamDevice || totalRamBytes < WEAK_RAM_BYTES || cores < WEAK_CORES -> SnowRate.LOW
+    totalRamBytes >= STRONG_RAM_BYTES && cores >= STRONG_CORES -> SnowRate.FULL
+    else -> SnowRate.MEDIUM
+}
+
+private fun snowRate(context: Context): SnowRate {
+    val activity = context.getSystemService(ActivityManager::class.java)
+    val memory = ActivityManager.MemoryInfo().also { activity.getMemoryInfo(it) }
+    return snowRate(
+        lowRamDevice = activity.isLowRamDevice,
+        totalRamBytes = memory.totalMem,
+        cores = Runtime.getRuntime().availableProcessors(),
+        powerSave = context.getSystemService(PowerManager::class.java).isPowerSaveMode,
+        animationsOff = Settings.Global.getFloat(
+            context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f,
+        ) == 0f,
+    )
+}
 
 private class Flake(random: Random) {
     val x = random.nextFloat()
@@ -38,13 +86,25 @@ fun screenBackgroundColor(): Color =
 @Composable
 fun NewYearSnow(modifier: Modifier = Modifier) {
     if (!LocalNewYearTheme.current) return
+    val context = LocalContext.current
+    val rate = remember(context) { snowRate(context) }
+    if (rate == SnowRate.OFF) return
 
     val flakes = remember { Random(31).let { random -> List(70) { Flake(random) } } }
     val seconds = remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(Unit) {
+    LaunchedEffect(rate) {
         val start = withFrameNanos { it }
+        var drawn = start
+        // Frame times jitter, so a frame a little early still counts.
+        val threshold = rate.minFrameNanos - 2_000_000
         while (true) {
-            withFrameNanos { seconds.floatValue = (it - start) / 1_000_000_000f }
+            withFrameNanos {
+                // Without a new value nothing is redrawn.
+                if (it - drawn >= threshold) {
+                    drawn = it
+                    seconds.floatValue = (it - start) / 1_000_000_000f
+                }
+            }
         }
     }
     // White snow would be invisible on the light background.
