@@ -561,4 +561,8 @@ Puoi aprire la pagina della release o scaricare l’APK.</string>
     <string name="installed_apps_share_switch">Invia l\'elenco delle app installate</string>
     <string name="recommended_bypass_switch">Esclusioni consigliate</string>
     <string name="recommended_bypass_summary">Le app che funzionano male tramite VPN vengono aggiunte automaticamente alle esclusioni e si connettono direttamente.</string>
+    <string name="announcements_title">Notifiche</string>
+    <string name="announcements_empty">Ancora nessuna notifica.</string>
+    <string name="announcements_load_failed">Impossibile caricare le notifiche.</string>
+    <string name="announcements_retry">Riprova</string>
 </resources>

@@ -579,4 +579,8 @@ Galite atidaryti leidimo puslapį arba atsisiųsti APK.</string>
     <string name="installed_apps_share_switch">Siųsti įdiegtų programų sąrašą</string>
     <string name="recommended_bypass_switch">Rekomenduojamos išimtys</string>
     <string name="recommended_bypass_summary">Programos, kurios prastai veikia per VPN, automatiškai įtraukiamos į išimtis ir jungiasi tiesiogiai.</string>
+    <string name="announcements_title">Pranešimai</string>
+    <string name="announcements_empty">Pranešimų dar nėra.</string>
+    <string name="announcements_load_failed">Nepavyko įkelti pranešimų.</string>
+    <string name="announcements_retry">Bandyti dar kartą</string>
 </resources>

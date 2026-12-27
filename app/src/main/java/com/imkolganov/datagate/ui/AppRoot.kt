@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.imkolganov.datagate.BuildConfig
+import com.imkolganov.datagate.announcements.AnnouncementsCenter
 import com.imkolganov.datagate.apps.InstalledAppsSync
 import com.imkolganov.datagate.apps.RecommendedBypassStore
 import com.imkolganov.datagate.apps.RecommendedBypassSync
@@ -69,6 +70,7 @@ fun AppRoot(
     onAppLocaleChange: (AppLocale) -> Unit,
     http: OkHttpClient,
     freeTierApi: FreeTierApi,
+    announcements: AnnouncementsCenter,
     installedAppsSync: InstalledAppsSync,
     recommendedBypassSync: RecommendedBypassSync,
     openUpdateFromNotificationPending: Boolean,
@@ -101,6 +103,7 @@ fun AppRoot(
             onAppLocaleChange = onAppLocaleChange,
             http = http,
             freeTierApi = freeTierApi,
+            announcements = announcements,
             openUpdateFromNotificationPending = openUpdateFromNotificationPending,
             onConsumedOpenUpdateFromNotification = onConsumedOpenUpdateFromNotification,
             authState = authState,
@@ -139,6 +142,7 @@ private fun AppRootContent(
     onAppLocaleChange: (AppLocale) -> Unit,
     http: OkHttpClient,
     freeTierApi: FreeTierApi,
+    announcements: AnnouncementsCenter,
     openUpdateFromNotificationPending: Boolean,
     onConsumedOpenUpdateFromNotification: () -> Unit,
     authState: AuthUiState,
@@ -266,7 +270,8 @@ private fun AppRootContent(
                 themeMode = themeMode,
                 onThemeModeChange = onThemeModeChange,
                 appLocale = appLocale,
-                onAppLocaleChange = onAppLocaleChange
+                onAppLocaleChange = onAppLocaleChange,
+                announcements = announcements,
             )
             UpdateCheckHost(isLoggedIn = true, http = http)
             FreeTierOnboardingHost(

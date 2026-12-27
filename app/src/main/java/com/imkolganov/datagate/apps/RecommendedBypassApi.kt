@@ -32,7 +32,11 @@ class RecommendedBypassApi(
                 }
                 // A malformed answer must throw, not read as "nothing is recommended any more".
                 val names = JSONObject(body).getJSONObject("data").getJSONArray("packageNames")
-                (0 until names.length()).map(names::getString).toSet()
+                (0 until names.length())
+                    .mapNotNull { names.opt(it) as? String }
+                    .map(String::trim)
+                    .filter(String::isNotEmpty)
+                    .toSet()
             }
         }
     }

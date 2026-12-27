@@ -39,6 +39,13 @@ object RecommendedBypassStore {
         notifyChanged()
     }
 
+    /** The user set this app by hand: from now on it is their pick, not the app's. */
+    fun forget(context: Context, packageName: String) {
+        val added = added(context)
+        if (packageName !in added) return
+        prefs(context).edit { putStringSet(KEY_ADDED, added - packageName) }
+    }
+
     private fun notifyChanged() {
         changes.value += 1
     }

@@ -4,6 +4,8 @@ import OvpnApiClient
 import XrayClientLinksApiClient
 import android.app.Activity
 import android.content.Context
+import com.imkolganov.datagate.announcements.AnnouncementsApi
+import com.imkolganov.datagate.announcements.AnnouncementsCenter
 import com.imkolganov.datagate.apps.InstalledAppsApi
 import com.imkolganov.datagate.apps.InstalledAppsSync
 import com.imkolganov.datagate.apps.RecommendedBypassApi
@@ -67,6 +69,9 @@ class AppGraph(
 
     val recommendedBypassSync: RecommendedBypassSync =
         RecommendedBypassSync(context = appContext, api = RecommendedBypassApi(http = httpAuth))
+
+    val announcementsCenter: AnnouncementsCenter =
+        AnnouncementsCenter(context = appContext, api = AnnouncementsApi(http = httpAuth))
 
     val ovpnApi: OvpnApiClient =
         OvpnApiClient(

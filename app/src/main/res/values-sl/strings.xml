@@ -579,4 +579,8 @@ Odprete lahko stran izdaje ali prenesete APK.</string>
     <string name="installed_apps_share_switch">Pošiljanje seznama nameščenih aplikacij</string>
     <string name="recommended_bypass_switch">Priporočene izjeme</string>
     <string name="recommended_bypass_summary">Aplikacije, ki prek VPN delujejo slabo, se samodejno dodajo med izjeme in se povežejo neposredno.</string>
+    <string name="announcements_title">Obvestila</string>
+    <string name="announcements_empty">Obvestil še ni.</string>
+    <string name="announcements_load_failed">Obvestil ni bilo mogoče naložiti.</string>
+    <string name="announcements_retry">Poskusi znova</string>
 </resources>

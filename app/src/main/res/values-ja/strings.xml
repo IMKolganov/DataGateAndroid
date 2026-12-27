@@ -561,4 +561,8 @@
     <string name="installed_apps_share_switch">インストール済みアプリの一覧を送信</string>
     <string name="recommended_bypass_switch">おすすめの除外設定</string>
     <string name="recommended_bypass_summary">VPN 経由では正しく動作しにくいアプリは自動的に除外に追加され、直接接続します。</string>
+    <string name="announcements_title">お知らせ</string>
+    <string name="announcements_empty">お知らせはまだありません。</string>
+    <string name="announcements_load_failed">お知らせを読み込めませんでした。</string>
+    <string name="announcements_retry">再試行</string>
 </resources>

@@ -47,6 +47,8 @@ object ApiConfig {
 
     const val API_MOBILE_RECOMMENDED_BYPASS_APPS_PATH = "api/mobile/recommended-bypass-apps"
 
+    const val API_ANNOUNCEMENTS_PATH = "api/announcements"
+
     const val API_QUOTA_PLANS_GET_ALL = "api/quota-plans/get-all"
     const val API_USER_QUOTA_PLANS_GET_BY_USER_ID_PREFIX = "api/user-quota-plans/get-by-user-id/"
 }

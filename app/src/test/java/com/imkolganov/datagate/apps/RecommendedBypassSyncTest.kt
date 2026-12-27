@@ -8,6 +8,7 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.SocketPolicy
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -106,5 +107,47 @@ class RecommendedBypassSyncTest {
         start().sync()
 
         assertEquals(setOf("ru.gov"), bypass())
+    }
+
+    @Test
+    fun junkEntriesFromTheServerAreIgnored() = runTest {
+        server.enqueue(
+            MockResponse().setBody("""{"data":{"packageNames":[null,7,"","  "," ru.bank "]}}"""),
+        )
+
+        start().sync()
+
+        assertEquals(setOf("ru.bank"), bypass())
+    }
+
+    @Test
+    fun errorsAndCaptivePortalPagesChangeNothing() = runTest {
+        recommend("ru.bank")
+        start().sync()
+
+        listOf(
+            MockResponse().setResponseCode(404),
+            MockResponse().setResponseCode(401),
+            MockResponse().setBody("<html>Sign in to Wi-Fi</html>"),
+            MockResponse().setBody("""{"success":false}"""),
+            MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AT_START),
+        ).forEach { response ->
+            server.enqueue(response)
+            start().sync()
+            assertEquals(setOf("ru.bank"), bypass())
+        }
+    }
+
+    @Test
+    fun anAppTheUserTickedByHandSurvivesSwitchingOff() = runTest {
+        recommend("ru.bank")
+        val sync = start()
+        sync.sync()
+        RecommendedBypassStore.forget(context, "ru.bank")
+        RecommendedBypassStore.setEnabled(context, false)
+
+        sync.sync()
+
+        assertEquals(setOf("ru.bank"), bypass())
     }
 }

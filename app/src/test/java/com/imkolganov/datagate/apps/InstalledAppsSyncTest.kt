@@ -90,4 +90,55 @@ class InstalledAppsSyncTest {
         assertEquals(0, sentBody().getJSONArray("apps").length())
         assertFalse(InstalledAppsConsentStore.hasUploaded(context))
     }
+
+    private fun syncWith(user: () -> String?, apps: () -> List<InstalledAppInfo>) = InstalledAppsSync(
+        context = context,
+        api = InstalledAppsApi(OkHttpClient(), server.url("/").toString()),
+        userId = user,
+        installationId = { "inst-1" },
+        loadApps = apps,
+    )
+
+    private fun app(name: String, label: String = name) = InstalledAppInfo(name, label, isSystemApp = false)
+
+    @Test
+    fun signedOutOrFailedPackageQuerySendsNothing() = runTest {
+        syncWith(user = { null }, apps = { listOf(app("a")) }).sync(true)
+        syncWith(user = { "7" }, apps = { emptyList() }).sync(true)
+
+        assertEquals(0, server.requestCount)
+    }
+
+    @Test
+    fun oversizedListAndLabelsAreTrimmedToTheBackendLimits() = runTest {
+        server.enqueue(MockResponse())
+
+        syncWith(user = { "7" }, apps = { List(2500) { app("p$it", "x".repeat(1000)) } }).sync(true)
+
+        val apps = sentBody().getJSONArray("apps")
+        assertEquals(2000, apps.length())
+        assertEquals(256, apps.getJSONObject(0).getString("label").length)
+    }
+
+    @Test
+    fun anotherAccountOnTheSameDeviceSendsItsOwnList() = runTest {
+        server.enqueue(MockResponse())
+        server.enqueue(MockResponse())
+        var user = "7"
+        val sync = syncWith(user = { user }, apps = { listOf(app("a")) })
+
+        sync.sync(true)
+        user = "8"
+        sync.sync(true)
+
+        assertEquals(2, server.requestCount)
+    }
+
+    @Test
+    fun brokenPackageManagerAndDroppedConnectionDoNotCrash() = runTest {
+        syncWith(user = { "7" }, apps = { throw RuntimeException("Package manager has died") }).sync(true)
+        server.enqueue(MockResponse().setSocketPolicy(okhttp3.mockwebserver.SocketPolicy.DISCONNECT_AT_START))
+
+        syncWith(user = { "7" }, apps = { listOf(app("a")) }).sync(true)
+    }
 }
