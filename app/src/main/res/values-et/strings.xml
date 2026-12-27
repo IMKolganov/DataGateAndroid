@@ -579,4 +579,8 @@ Võite avada väljalaske lehe või laadida APK alla.</string>
     <string name="installed_apps_share_switch">Saada installitud rakenduste loend</string>
     <string name="recommended_bypass_switch">Soovitatud erandid</string>
     <string name="recommended_bypass_summary">Rakendused, mis VPN-i kaudu halvasti töötavad, lisatakse automaatselt eranditesse ja loovad ühenduse otse.</string>
+    <string name="announcements_title">Teated</string>
+    <string name="announcements_empty">Teateid veel pole.</string>
+    <string name="announcements_load_failed">Teadete laadimine ebaõnnestus.</string>
+    <string name="announcements_retry">Proovi uuesti</string>
 </resources>

@@ -579,4 +579,8 @@ Du kan öppna versionssidan eller ladda ner APK:n.</string>
     <string name="installed_apps_share_switch">Skicka listan över installerade appar</string>
     <string name="recommended_bypass_switch">Rekommenderade undantag</string>
     <string name="recommended_bypass_summary">Appar som fungerar dåligt via VPN läggs automatiskt till bland undantagen och ansluter direkt.</string>
+    <string name="announcements_title">Aviseringar</string>
+    <string name="announcements_empty">Inga aviseringar än.</string>
+    <string name="announcements_load_failed">Det gick inte att läsa in aviseringarna.</string>
+    <string name="announcements_retry">Försök igen</string>
 </resources>

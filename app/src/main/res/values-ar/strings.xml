@@ -560,4 +560,8 @@
     <string name="installed_apps_share_switch">إرسال قائمة التطبيقات المثبّتة</string>
     <string name="recommended_bypass_switch">الاستثناءات الموصى بها</string>
     <string name="recommended_bypass_summary">تُضاف التطبيقات التي لا تعمل جيدًا عبر VPN إلى الاستثناءات تلقائيًا وتتصل مباشرةً.</string>
+    <string name="announcements_title">الإشعارات</string>
+    <string name="announcements_empty">لا توجد إشعارات بعد.</string>
+    <string name="announcements_load_failed">تعذّر تحميل الإشعارات.</string>
+    <string name="announcements_retry">إعادة المحاولة</string>
 </resources>

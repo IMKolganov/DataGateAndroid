@@ -578,4 +578,8 @@
     <string name="installed_apps_share_switch">Изпращане на списъка с приложения</string>
     <string name="recommended_bypass_switch">Препоръчани изключения</string>
     <string name="recommended_bypass_summary">Приложенията, които работят зле през VPN, се добавят автоматично към изключенията и се свързват директно.</string>
+    <string name="announcements_title">Известия</string>
+    <string name="announcements_empty">Все още няма известия.</string>
+    <string name="announcements_load_failed">Известията не можаха да се заредят.</string>
+    <string name="announcements_retry">Опитай отново</string>
 </resources>

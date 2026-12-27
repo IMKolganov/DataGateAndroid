@@ -561,4 +561,8 @@ Bạn có thể mở trang phát hành hoặc tải APK.</string>
     <string name="installed_apps_share_switch">Gửi danh sách ứng dụng đã cài</string>
     <string name="recommended_bypass_switch">Ngoại lệ đề xuất</string>
     <string name="recommended_bypass_summary">Các ứng dụng hoạt động kém qua VPN được tự động thêm vào ngoại lệ và kết nối trực tiếp.</string>
+    <string name="announcements_title">Thông báo</string>
+    <string name="announcements_empty">Chưa có thông báo nào.</string>
+    <string name="announcements_load_failed">Không tải được thông báo.</string>
+    <string name="announcements_retry">Thử lại</string>
 </resources>

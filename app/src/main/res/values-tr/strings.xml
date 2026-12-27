@@ -561,4 +561,8 @@ Sürüm sayfasını açabilir veya APK’yı indirebilirsiniz.</string>
     <string name="installed_apps_share_switch">Yüklü uygulama listesini gönder</string>
     <string name="recommended_bypass_switch">Önerilen istisnalar</string>
     <string name="recommended_bypass_summary">VPN üzerinden iyi çalışmayan uygulamalar istisnalara otomatik olarak eklenir ve doğrudan bağlanır.</string>
+    <string name="announcements_title">Bildirimler</string>
+    <string name="announcements_empty">Henüz bildirim yok.</string>
+    <string name="announcements_load_failed">Bildirimler yüklenemedi.</string>
+    <string name="announcements_retry">Tekrar dene</string>
 </resources>

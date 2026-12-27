@@ -210,6 +210,7 @@ class MainActivity : AppCompatActivity() {
                     },
                     http = graph.httpPlain,
                     freeTierApi = graph.freeTierApi,
+                    announcements = graph.announcementsCenter,
                     installedAppsSync = graph.installedAppsSync,
                     recommendedBypassSync = graph.recommendedBypassSync,
                     openUpdateFromNotificationPending = pendingOpenUpdateFromNotification,

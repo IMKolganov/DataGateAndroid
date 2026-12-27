@@ -589,4 +589,8 @@
     <string name="installed_apps_share_switch">Send installed apps list</string>
     <string name="recommended_bypass_switch">Recommended exclusions</string>
     <string name="recommended_bypass_summary">Apps that work poorly over VPN are added to the exclusions automatically and connect directly.</string>
+    <string name="announcements_title">Notifications</string>
+    <string name="announcements_empty">No notifications yet.</string>
+    <string name="announcements_load_failed">Could not load notifications.</string>
+    <string name="announcements_retry">Retry</string>
 </resources>

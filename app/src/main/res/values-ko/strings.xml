@@ -561,4 +561,8 @@
     <string name="installed_apps_share_switch">설치된 앱 목록 보내기</string>
     <string name="recommended_bypass_switch">추천 예외</string>
     <string name="recommended_bypass_summary">VPN에서 잘 작동하지 않는 앱은 자동으로 예외에 추가되어 직접 연결됩니다.</string>
+    <string name="announcements_title">알림</string>
+    <string name="announcements_empty">아직 알림이 없습니다.</string>
+    <string name="announcements_load_failed">알림을 불러오지 못했습니다.</string>
+    <string name="announcements_retry">다시 시도</string>
 </resources>

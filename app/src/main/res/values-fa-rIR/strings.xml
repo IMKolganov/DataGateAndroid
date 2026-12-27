@@ -561,4 +561,8 @@
     <string name="installed_apps_share_switch">ارسال فهرست برنامه‌های نصب‌شده</string>
     <string name="recommended_bypass_switch">استثناهای پیشنهادی</string>
     <string name="recommended_bypass_summary">برنامه‌هایی که با VPN خوب کار نمی‌کنند خودکار به استثناها اضافه می‌شوند و مستقیم وصل می‌شوند.</string>
+    <string name="announcements_title">اعلان‌ها</string>
+    <string name="announcements_empty">هنوز اعلانی نیست.</string>
+    <string name="announcements_load_failed">بارگیری اعلان‌ها ممکن نشد.</string>
+    <string name="announcements_retry">تلاش دوباره</string>
 </resources>

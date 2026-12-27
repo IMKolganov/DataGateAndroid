@@ -579,4 +579,8 @@ Varat atvērt laidiena lapu vai lejupielādēt APK.</string>
     <string name="installed_apps_share_switch">Sūtīt instalēto lietotņu sarakstu</string>
     <string name="recommended_bypass_switch">Ieteicamie izņēmumi</string>
     <string name="recommended_bypass_summary">Lietotnes, kas slikti darbojas caur VPN, tiek automātiski pievienotas izņēmumiem un savienojas tieši.</string>
+    <string name="announcements_title">Paziņojumi</string>
+    <string name="announcements_empty">Paziņojumu vēl nav.</string>
+    <string name="announcements_load_failed">Neizdevās ielādēt paziņojumus.</string>
+    <string name="announcements_retry">Mēģināt vēlreiz</string>
 </resources>

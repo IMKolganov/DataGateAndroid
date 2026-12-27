@@ -579,4 +579,8 @@
     <string name="installed_apps_share_switch">Αποστολή λίστας εγκατεστημένων εφαρμογών</string>
     <string name="recommended_bypass_switch">Προτεινόμενες εξαιρέσεις</string>
     <string name="recommended_bypass_summary">Οι εφαρμογές που δεν λειτουργούν καλά μέσω VPN προστίθενται αυτόματα στις εξαιρέσεις και συνδέονται απευθείας.</string>
+    <string name="announcements_title">Ειδοποιήσεις</string>
+    <string name="announcements_empty">Δεν υπάρχουν ακόμη ειδοποιήσεις.</string>
+    <string name="announcements_load_failed">Δεν ήταν δυνατή η φόρτωση των ειδοποιήσεων.</string>
+    <string name="announcements_retry">Επανάληψη</string>
 </resources>

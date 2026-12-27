@@ -579,4 +579,8 @@ Megnyithatja a kiadási oldalt vagy letöltheti az APK-t.</string>
     <string name="installed_apps_share_switch">Telepített alkalmazások listájának küldése</string>
     <string name="recommended_bypass_switch">Ajánlott kivételek</string>
     <string name="recommended_bypass_summary">A VPN-en keresztül rosszul működő alkalmazások automatikusan a kivételek közé kerülnek, és közvetlenül csatlakoznak.</string>
+    <string name="announcements_title">Értesítések</string>
+    <string name="announcements_empty">Még nincsenek értesítések.</string>
+    <string name="announcements_load_failed">Nem sikerült betölteni az értesítéseket.</string>
+    <string name="announcements_retry">Újra</string>
 </resources>

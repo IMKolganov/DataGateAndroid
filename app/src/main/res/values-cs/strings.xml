@@ -578,4 +578,8 @@ Můžete otevřít stránku vydání nebo stáhnout APK. Pomocí volby níže po
     <string name="installed_apps_share_switch">Odesílat seznam aplikací</string>
     <string name="recommended_bypass_switch">Doporučené výjimky</string>
     <string name="recommended_bypass_summary">Aplikace, které přes VPN fungují špatně, se do výjimek přidávají automaticky a připojují se přímo.</string>
+    <string name="announcements_title">Oznámení</string>
+    <string name="announcements_empty">Zatím žádná oznámení.</string>
+    <string name="announcements_load_failed">Oznámení se nepodařilo načíst.</string>
+    <string name="announcements_retry">Zkusit znovu</string>
 </resources>

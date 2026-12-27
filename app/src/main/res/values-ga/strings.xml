@@ -579,4 +579,8 @@ Is féidir leat leathanach an eisiúna a oscailt nó an APK a íoslódáil.</str
     <string name="installed_apps_share_switch">Seol liosta na n-aipeanna suiteáilte</string>
     <string name="recommended_bypass_switch">Eisiaimh mholta</string>
     <string name="recommended_bypass_summary">Cuirtear aipeanna nach n-oibríonn go maith trí VPN leis na heisiaimh go huathoibríoch agus ceanglaíonn siad go díreach.</string>
+    <string name="announcements_title">Fógraí</string>
+    <string name="announcements_empty">Níl aon fhógra ann fós.</string>
+    <string name="announcements_load_failed">Níorbh fhéidir na fógraí a lódáil.</string>
+    <string name="announcements_retry">Bain triail eile as</string>
 </resources>

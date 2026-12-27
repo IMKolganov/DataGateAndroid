@@ -561,4 +561,8 @@
     <string name="installed_apps_share_switch">इंस्टॉल ऐप्स की सूची भेजें</string>
     <string name="recommended_bypass_switch">सुझाए गए अपवाद</string>
     <string name="recommended_bypass_summary">VPN पर ठीक से न चलने वाले ऐप अपने आप अपवादों में जोड़ दिए जाते हैं और सीधे कनेक्ट होते हैं।</string>
+    <string name="announcements_title">सूचनाएं</string>
+    <string name="announcements_empty">अभी कोई सूचना नहीं है।</string>
+    <string name="announcements_load_failed">सूचनाएं लोड नहीं हो सकीं।</string>
+    <string name="announcements_retry">फिर कोशिश करें</string>
 </resources>

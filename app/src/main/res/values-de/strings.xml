@@ -560,4 +560,8 @@ Sie können die Release-Seite öffnen oder die APK herunterladen. Mit der Option
     <string name="installed_apps_share_switch">Liste der installierten Apps senden</string>
     <string name="recommended_bypass_switch">Empfohlene Ausnahmen</string>
     <string name="recommended_bypass_summary">Apps, die über VPN schlecht funktionieren, werden automatisch zu den Ausnahmen hinzugefügt und verbinden sich direkt.</string>
+    <string name="announcements_title">Benachrichtigungen</string>
+    <string name="announcements_empty">Noch keine Benachrichtigungen.</string>
+    <string name="announcements_load_failed">Benachrichtigungen konnten nicht geladen werden.</string>
+    <string name="announcements_retry">Erneut versuchen</string>
 </resources>

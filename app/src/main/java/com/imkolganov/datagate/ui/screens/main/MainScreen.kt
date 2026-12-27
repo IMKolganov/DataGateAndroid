@@ -1,6 +1,7 @@
 package com.imkolganov.datagate.ui.screens.main
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -40,6 +41,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.imkolganov.datagate.BuildConfig
 import com.imkolganov.datagate.R
+import com.imkolganov.datagate.announcements.AnnouncementsCenter
+import com.imkolganov.datagate.ui.screens.announcements.AnnouncementsBell
+import com.imkolganov.datagate.ui.screens.announcements.AnnouncementsScreen
 import com.imkolganov.datagate.auth.AuthViewModel
 import com.imkolganov.datagate.auth.TokenStore
 import com.imkolganov.datagate.freetier.FreeTierComplianceController
@@ -99,7 +103,8 @@ fun MainScreen(
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
     appLocale: AppLocale,
-    onAppLocaleChange: (AppLocale) -> Unit
+    onAppLocaleChange: (AppLocale) -> Unit,
+    announcements: AnnouncementsCenter? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -115,6 +120,7 @@ fun MainScreen(
     var selectedTabKey by rememberSaveable { mutableStateOf(MainTab.Home.name) }
     val selectedTab = MainTab.entries.find { it.name == selectedTabKey } ?: MainTab.Home
     val accessState by accessViewModel.state.collectAsState()
+    var showAnnouncements by rememberSaveable { mutableStateOf(false) }
 
     val contentFocusRequester = remember { FocusRequester() }
 
@@ -140,26 +146,41 @@ fun MainScreen(
     @Composable
     fun TabContent() {
         when (selectedTab) {
-            MainTab.Home -> VpnStatusScreen(
-                state = vpnState,
-                onConnectClick = onConnectFromHome,
-                onDisconnectClick = onRequestDisconnect,
-                onPauseClick = onRequestPause,
-                onResumeClick = onRequestResume,
-                homeUpdateBanner = homeUpdateBanner,
-                onHomeUpdateBannerAction = { release ->
-                    UpdatePromptController.requestUpdateDialog(release)
-                },
-                onHomeUpdateBannerDismiss = { release ->
-                    scope.launch {
-                        UpdatePreferences.dismissRelease(context, release.tagName)
+            MainTab.Home -> if (showAnnouncements && announcements != null) {
+                AnnouncementsScreen(announcements, onBack = { showAnnouncements = false })
+            } else {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    if (announcements != null) {
+                        AnnouncementsBell(
+                            center = announcements,
+                            onClick = { showAnnouncements = true },
+                            modifier = Modifier.padding(start = 8.dp, top = 4.dp),
+                        )
                     }
-                },
-                graceExpiresAtUtcMs = graceExpiresAtUtcMs,
-                primaryFocusRequester = if (isTelevision) contentFocusRequester else null,
-                traffic = traffic,
-                currentPlanName = accessState.quota.currentPlanName,
-            )
+                    Box(modifier = Modifier.weight(1f)) {
+                        VpnStatusScreen(
+                            state = vpnState,
+                            onConnectClick = onConnectFromHome,
+                            onDisconnectClick = onRequestDisconnect,
+                            onPauseClick = onRequestPause,
+                            onResumeClick = onRequestResume,
+                            homeUpdateBanner = homeUpdateBanner,
+                            onHomeUpdateBannerAction = { release ->
+                                UpdatePromptController.requestUpdateDialog(release)
+                            },
+                            onHomeUpdateBannerDismiss = { release ->
+                                scope.launch {
+                                    UpdatePreferences.dismissRelease(context, release.tagName)
+                                }
+                            },
+                            graceExpiresAtUtcMs = graceExpiresAtUtcMs,
+                            primaryFocusRequester = if (isTelevision) contentFocusRequester else null,
+                            traffic = traffic,
+                            currentPlanName = accessState.quota.currentPlanName,
+                        )
+                    }
+                }
+            }
             MainTab.Access -> AccessScreen(
                 state = accessState,
                 vpnState = vpnState,

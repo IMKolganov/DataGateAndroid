@@ -561,4 +561,8 @@
     <string name="installed_apps_share_switch">ส่งรายการแอปที่ติดตั้ง</string>
     <string name="recommended_bypass_switch">ข้อยกเว้นที่แนะนำ</string>
     <string name="recommended_bypass_summary">แอปที่ทำงานผ่าน VPN ได้ไม่ดีจะถูกเพิ่มในข้อยกเว้นโดยอัตโนมัติและเชื่อมต่อโดยตรง</string>
+    <string name="announcements_title">การแจ้งเตือน</string>
+    <string name="announcements_empty">ยังไม่มีการแจ้งเตือน</string>
+    <string name="announcements_load_failed">โหลดการแจ้งเตือนไม่สำเร็จ</string>
+    <string name="announcements_retry">ลองอีกครั้ง</string>
 </resources>

@@ -561,4 +561,8 @@ Você pode abrir a página da versão ou baixar o APK.</string>
     <string name="installed_apps_share_switch">Enviar a lista de aplicações instaladas</string>
     <string name="recommended_bypass_switch">Exclusões recomendadas</string>
     <string name="recommended_bypass_summary">As aplicações que funcionam mal através de VPN são adicionadas automaticamente às exclusões e ligam-se diretamente.</string>
+    <string name="announcements_title">Notificações</string>
+    <string name="announcements_empty">Ainda não há notificações.</string>
+    <string name="announcements_load_failed">Não foi possível carregar as notificações.</string>
+    <string name="announcements_retry">Tentar novamente</string>
 </resources>

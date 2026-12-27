@@ -561,4 +561,8 @@ Je kunt de releasepagina openen of de APK downloaden.</string>
     <string name="installed_apps_share_switch">Lijst met geïnstalleerde apps verzenden</string>
     <string name="recommended_bypass_switch">Aanbevolen uitzonderingen</string>
     <string name="recommended_bypass_summary">Apps die slecht werken via VPN worden automatisch aan de uitzonderingen toegevoegd en maken rechtstreeks verbinding.</string>
+    <string name="announcements_title">Meldingen</string>
+    <string name="announcements_empty">Nog geen meldingen.</string>
+    <string name="announcements_load_failed">Meldingen konden niet worden geladen.</string>
+    <string name="announcements_retry">Opnieuw proberen</string>
 </resources>

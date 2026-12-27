@@ -576,4 +576,8 @@
     <string name="installed_apps_share_switch">Надсилати список застосунків</string>
     <string name="recommended_bypass_switch">Рекомендовані винятки</string>
     <string name="recommended_bypass_summary">Застосунки, які погано працюють через VPN, додаються до винятків автоматично й підключаються напряму.</string>
+    <string name="announcements_title">Сповіщення</string>
+    <string name="announcements_empty">Сповіщень поки немає.</string>
+    <string name="announcements_load_failed">Не вдалося завантажити сповіщення.</string>
+    <string name="announcements_retry">Повторити</string>
 </resources>

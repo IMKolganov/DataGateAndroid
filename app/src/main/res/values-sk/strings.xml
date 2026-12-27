@@ -579,4 +579,8 @@ Môžete otvoriť stránku vydania alebo stiahnuť APK.</string>
     <string name="installed_apps_share_switch">Odosielať zoznam nainštalovaných aplikácií</string>
     <string name="recommended_bypass_switch">Odporúčané výnimky</string>
     <string name="recommended_bypass_summary">Aplikácie, ktoré cez VPN fungujú zle, sa do výnimiek pridávajú automaticky a pripájajú sa priamo.</string>
+    <string name="announcements_title">Upozornenia</string>
+    <string name="announcements_empty">Zatiaľ žiadne upozornenia.</string>
+    <string name="announcements_load_failed">Upozornenia sa nepodarilo načítať.</string>
+    <string name="announcements_retry">Skúsiť znova</string>
 </resources>

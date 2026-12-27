@@ -579,4 +579,8 @@ Poți deschide pagina versiunii sau descărca APK-ul.</string>
     <string name="installed_apps_share_switch">Trimite lista aplicațiilor instalate</string>
     <string name="recommended_bypass_switch">Excluderi recomandate</string>
     <string name="recommended_bypass_summary">Aplicațiile care funcționează prost prin VPN sunt adăugate automat la excluderi și se conectează direct.</string>
+    <string name="announcements_title">Notificări</string>
+    <string name="announcements_empty">Încă nu există notificări.</string>
+    <string name="announcements_load_failed">Notificările nu au putut fi încărcate.</string>
+    <string name="announcements_retry">Reîncearcă</string>
 </resources>

@@ -31,6 +31,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -52,6 +53,7 @@ import com.imkolganov.datagate.ui.components.AppCards
 import com.imkolganov.datagate.ui.tv.LocalIsTelevision
 import com.imkolganov.datagate.ui.tv.tvClickable
 import com.imkolganov.datagate.vpn.InstalledAppInfo
+import com.imkolganov.datagate.apps.RecommendedBypassStore
 import com.imkolganov.datagate.vpn.InstalledAppsCatalog
 import com.imkolganov.datagate.vpn.SplitTunnelListState
 import com.imkolganov.datagate.vpn.SplitTunnelPolicy
@@ -115,6 +117,16 @@ fun SplitTunnelScreen(onBack: () -> Unit) {
         loadCatalog(clearList = true)
     }
 
+    // Recommendations may be applied while this screen is open; saving a stale set would undo them.
+    val recommendationsRevision by RecommendedBypassStore.revision.collectAsState()
+    LaunchedEffect(recommendationsRevision) {
+        val settings = withContext(Dispatchers.IO) {
+            SplitTunnelStore.getSettings(context.applicationContext)
+        }
+        enabled = settings.enabled
+        bypassPackages = settings.bypassPackages.toSet()
+    }
+
     fun persistEnabled(value: Boolean) {
         enabled = value
         if (value) {
@@ -142,6 +154,7 @@ fun SplitTunnelScreen(onBack: () -> Unit) {
             bypassPackages - packageName
         }
         persistBypassPackages(next)
+        RecommendedBypassStore.forget(context.applicationContext, packageName)
         if (bypassing && !enabled && !enablePromptDismissed) {
             showEnablePrompt = true
         }

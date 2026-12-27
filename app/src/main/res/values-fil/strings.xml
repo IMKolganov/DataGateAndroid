@@ -579,4 +579,8 @@ Maaari mong buksan ang release page o i-download ang APK.</string>
     <string name="installed_apps_share_switch">Ipadala ang listahan ng naka-install na app</string>
     <string name="recommended_bypass_switch">Mga inirerekomendang pagbubukod</string>
     <string name="recommended_bypass_summary">Ang mga app na hindi gumagana nang maayos sa VPN ay awtomatikong idinadagdag sa mga pagbubukod at direktang kumokonekta.</string>
+    <string name="announcements_title">Mga notification</string>
+    <string name="announcements_empty">Wala pang notification.</string>
+    <string name="announcements_load_failed">Hindi ma-load ang mga notification.</string>
+    <string name="announcements_retry">Subukang muli</string>
 </resources>
