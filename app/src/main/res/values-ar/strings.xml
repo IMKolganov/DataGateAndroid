@@ -558,4 +558,6 @@
     <string name="installed_apps_consent_allow">سماح</string>
     <string name="installed_apps_consent_decline">لا، شكرًا</string>
     <string name="installed_apps_share_switch">إرسال قائمة التطبيقات المثبّتة</string>
+    <string name="recommended_bypass_switch">الاستثناءات الموصى بها</string>
+    <string name="recommended_bypass_summary">تُضاف التطبيقات التي لا تعمل جيدًا عبر VPN إلى الاستثناءات تلقائيًا وتتصل مباشرةً.</string>
 </resources>

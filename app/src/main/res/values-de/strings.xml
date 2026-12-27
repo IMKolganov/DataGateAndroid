@@ -558,4 +558,6 @@ Sie können die Release-Seite öffnen oder die APK herunterladen. Mit der Option
     <string name="installed_apps_consent_allow">Erlauben</string>
     <string name="installed_apps_consent_decline">Nein, danke</string>
     <string name="installed_apps_share_switch">Liste der installierten Apps senden</string>
+    <string name="recommended_bypass_switch">Empfohlene Ausnahmen</string>
+    <string name="recommended_bypass_summary">Apps, die über VPN schlecht funktionieren, werden automatisch zu den Ausnahmen hinzugefügt und verbinden sich direkt.</string>
 </resources>

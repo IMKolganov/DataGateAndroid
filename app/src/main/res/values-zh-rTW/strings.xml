@@ -559,4 +559,6 @@
     <string name="installed_apps_consent_allow">允許</string>
     <string name="installed_apps_consent_decline">不用了</string>
     <string name="installed_apps_share_switch">傳送已安裝應用程式清單</string>
+    <string name="recommended_bypass_switch">建議排除項目</string>
+    <string name="recommended_bypass_summary">在 VPN 下運作不佳的應用程式會自動加入排除清單，並直接連線。</string>
 </resources>

@@ -576,4 +576,6 @@
     <string name="installed_apps_consent_allow">Разрешить</string>
     <string name="installed_apps_consent_decline">Не нужно</string>
     <string name="installed_apps_share_switch">Отправлять список приложений</string>
+    <string name="recommended_bypass_switch">Рекомендуемые исключения</string>
+    <string name="recommended_bypass_summary">Приложения, которые плохо работают через VPN, добавляются в исключения автоматически и подключаются напрямую.</string>
 </resources>

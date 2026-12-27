@@ -559,4 +559,6 @@
     <string name="installed_apps_consent_allow">허용</string>
     <string name="installed_apps_consent_decline">사양할게요</string>
     <string name="installed_apps_share_switch">설치된 앱 목록 보내기</string>
+    <string name="recommended_bypass_switch">추천 예외</string>
+    <string name="recommended_bypass_summary">VPN에서 잘 작동하지 않는 앱은 자동으로 예외에 추가되어 직접 연결됩니다.</string>
 </resources>

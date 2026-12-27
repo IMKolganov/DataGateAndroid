@@ -559,4 +559,6 @@ Anda dapat membuka halaman rilis atau mengunduh APK.</string>
     <string name="installed_apps_consent_allow">Izinkan</string>
     <string name="installed_apps_consent_decline">Tidak, terima kasih</string>
     <string name="installed_apps_share_switch">Kirim daftar aplikasi terpasang</string>
+    <string name="recommended_bypass_switch">Pengecualian yang disarankan</string>
+    <string name="recommended_bypass_summary">Aplikasi yang kurang berfungsi lewat VPN otomatis ditambahkan ke pengecualian dan terhubung langsung.</string>
 </resources>

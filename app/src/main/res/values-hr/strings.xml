@@ -577,4 +577,6 @@ Možete otvoriti stranicu izdanja ili preuzeti APK.</string>
     <string name="installed_apps_consent_allow">Dopusti</string>
     <string name="installed_apps_consent_decline">Ne, hvala</string>
     <string name="installed_apps_share_switch">Slanje popisa instaliranih aplikacija</string>
+    <string name="recommended_bypass_switch">Preporučena izuzeća</string>
+    <string name="recommended_bypass_summary">Aplikacije koje loše rade preko VPN-a automatski se dodaju u izuzeća i povezuju se izravno.</string>
 </resources>

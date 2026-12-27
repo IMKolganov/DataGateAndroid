@@ -559,4 +559,6 @@ Voit avata julkaisusivun tai ladata APK:n.</string>
     <string name="installed_apps_consent_allow">Salli</string>
     <string name="installed_apps_consent_decline">Ei kiitos</string>
     <string name="installed_apps_share_switch">Lähetä asennettujen sovellusten luettelo</string>
+    <string name="recommended_bypass_switch">Suositellut poikkeukset</string>
+    <string name="recommended_bypass_summary">VPN:n kautta huonosti toimivat sovellukset lisätään poikkeuksiin automaattisesti, ja ne muodostavat yhteyden suoraan.</string>
 </resources>

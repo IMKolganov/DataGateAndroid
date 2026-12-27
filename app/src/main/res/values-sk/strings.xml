@@ -577,4 +577,6 @@ Môžete otvoriť stránku vydania alebo stiahnuť APK.</string>
     <string name="installed_apps_consent_allow">Povoliť</string>
     <string name="installed_apps_consent_decline">Nie, ďakujem</string>
     <string name="installed_apps_share_switch">Odosielať zoznam nainštalovaných aplikácií</string>
+    <string name="recommended_bypass_switch">Odporúčané výnimky</string>
+    <string name="recommended_bypass_summary">Aplikácie, ktoré cez VPN fungujú zle, sa do výnimiek pridávajú automaticky a pripájajú sa priamo.</string>
 </resources>

@@ -559,4 +559,6 @@ Bạn có thể mở trang phát hành hoặc tải APK.</string>
     <string name="installed_apps_consent_allow">Cho phép</string>
     <string name="installed_apps_consent_decline">Không, cảm ơn</string>
     <string name="installed_apps_share_switch">Gửi danh sách ứng dụng đã cài</string>
+    <string name="recommended_bypass_switch">Ngoại lệ đề xuất</string>
+    <string name="recommended_bypass_summary">Các ứng dụng hoạt động kém qua VPN được tự động thêm vào ngoại lệ và kết nối trực tiếp.</string>
 </resources>

@@ -577,4 +577,6 @@ Varat atvērt laidiena lapu vai lejupielādēt APK.</string>
     <string name="installed_apps_consent_allow">Atļaut</string>
     <string name="installed_apps_consent_decline">Nē, paldies</string>
     <string name="installed_apps_share_switch">Sūtīt instalēto lietotņu sarakstu</string>
+    <string name="recommended_bypass_switch">Ieteicamie izņēmumi</string>
+    <string name="recommended_bypass_summary">Lietotnes, kas slikti darbojas caur VPN, tiek automātiski pievienotas izņēmumiem un savienojas tieši.</string>
 </resources>

@@ -577,4 +577,6 @@ Võite avada väljalaske lehe või laadida APK alla.</string>
     <string name="installed_apps_consent_allow">Luba</string>
     <string name="installed_apps_consent_decline">Ei, tänan</string>
     <string name="installed_apps_share_switch">Saada installitud rakenduste loend</string>
+    <string name="recommended_bypass_switch">Soovitatud erandid</string>
+    <string name="recommended_bypass_summary">Rakendused, mis VPN-i kaudu halvasti töötavad, lisatakse automaatselt eranditesse ja loovad ühenduse otse.</string>
 </resources>

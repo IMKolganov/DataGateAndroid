@@ -577,4 +577,6 @@ Du kan åbne udgivelsessiden eller downloade APK’en. Brug indstillingen nedenf
     <string name="installed_apps_consent_allow">Tillad</string>
     <string name="installed_apps_consent_decline">Nej tak</string>
     <string name="installed_apps_share_switch">Send listen over installerede apps</string>
+    <string name="recommended_bypass_switch">Anbefalede undtagelser</string>
+    <string name="recommended_bypass_summary">Apps, der fungerer dårligt via VPN, føjes automatisk til undtagelserne og opretter forbindelse direkte.</string>
 </resources>

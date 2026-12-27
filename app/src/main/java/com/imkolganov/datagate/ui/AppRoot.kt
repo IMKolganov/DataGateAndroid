@@ -15,6 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.imkolganov.datagate.BuildConfig
 import com.imkolganov.datagate.apps.InstalledAppsSync
+import com.imkolganov.datagate.apps.RecommendedBypassStore
+import com.imkolganov.datagate.apps.RecommendedBypassSync
 import com.imkolganov.datagate.R
 import com.imkolganov.datagate.auth.AdminTotpGate
 import com.imkolganov.datagate.auth.AuthUiState
@@ -68,6 +70,7 @@ fun AppRoot(
     http: OkHttpClient,
     freeTierApi: FreeTierApi,
     installedAppsSync: InstalledAppsSync,
+    recommendedBypassSync: RecommendedBypassSync,
     openUpdateFromNotificationPending: Boolean,
     onConsumedOpenUpdateFromNotification: () -> Unit,
 ) {
@@ -104,6 +107,11 @@ fun AppRoot(
             appContext = appContext,
         )
         InstalledAppsSharingHost(isLoggedIn = authState.isLoggedIn, sync = installedAppsSync)
+        val recommendationsRevision by RecommendedBypassStore.revision.collectAsState()
+        // Keyed on the revision so that flipping the settings switch applies or reverts at once.
+        LaunchedEffect(authState.isLoggedIn, recommendationsRevision) {
+            if (authState.isLoggedIn) recommendedBypassSync.sync()
+        }
         ClientOutdatedDialog()
     }
 }
