@@ -1,5 +1,7 @@
 package com.imkolganov.datagate.ui.theme
 
+import com.imkolganov.datagate.ui.tv.tvFocusBorder
+import com.imkolganov.datagate.ui.components.AppCards
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,10 +47,10 @@ fun NewYearGrumpDialog(onKeepOff: () -> Unit, onRestore: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = onRestore) { Text(stringResource(R.string.new_year_off_restore)) }
+            TextButton(onClick = onRestore, modifier = Modifier.tvFocusBorder(shape = AppCards.shape)) { Text(stringResource(R.string.new_year_off_restore)) }
         },
         dismissButton = {
-            TextButton(onClick = onKeepOff) { Text(stringResource(R.string.new_year_off_keep)) }
+            TextButton(onClick = onKeepOff, modifier = Modifier.tvFocusBorder(shape = AppCards.shape)) { Text(stringResource(R.string.new_year_off_keep)) }
         },
     )
 }

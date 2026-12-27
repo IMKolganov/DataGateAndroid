@@ -1,5 +1,10 @@
 package com.imkolganov.datagate.ui.screens.connect
 
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.Key
 import com.imkolganov.datagate.ui.theme.screenBackgroundColor
 import com.imkolganov.datagate.ui.theme.NewYearButtonDecorations
 import android.content.Intent
@@ -433,7 +438,16 @@ fun VpnStatusScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
             }
-            cornerAction()
+            // It floats over the page, and the D-pad finds nothing "below" it on its own.
+            Box(
+                modifier = Modifier.onPreviewKeyEvent { event ->
+                    val down = primaryFocusRequester != null && event.key == Key.DirectionDown
+                    if (down && event.type == KeyEventType.KeyDown) primaryFocusRequester?.requestFocus()
+                    down
+                },
+            ) {
+                cornerAction()
+            }
         }
     }
 
