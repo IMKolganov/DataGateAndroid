@@ -1,5 +1,9 @@
 package com.imkolganov.datagate.ui.screens.main
 
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.background
+import com.imkolganov.datagate.ui.theme.NewYearSnow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -102,6 +106,8 @@ fun MainScreen(
     statsViewModel: StatsViewModel,
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    newYearThemeEnabled: Boolean = true,
+    onNewYearThemeEnabledChange: (Boolean) -> Unit = {},
     appLocale: AppLocale,
     onAppLocaleChange: (AppLocale) -> Unit,
     announcements: AnnouncementsCenter? = null,
@@ -149,37 +155,41 @@ fun MainScreen(
             MainTab.Home -> if (showAnnouncements && announcements != null) {
                 AnnouncementsScreen(announcements, onBack = { showAnnouncements = false })
             } else {
-                Column(modifier = Modifier.fillMaxSize()) {
-                    if (announcements != null) {
-                        AnnouncementsBell(
-                            center = announcements,
-                            onClick = { showAnnouncements = true },
-                            modifier = Modifier.padding(start = 8.dp, top = 4.dp),
-                        )
-                    }
-                    Box(modifier = Modifier.weight(1f)) {
-                        VpnStatusScreen(
-                            state = vpnState,
-                            onConnectClick = onConnectFromHome,
-                            onDisconnectClick = onRequestDisconnect,
-                            onPauseClick = onRequestPause,
-                            onResumeClick = onRequestResume,
-                            homeUpdateBanner = homeUpdateBanner,
-                            onHomeUpdateBannerAction = { release ->
-                                UpdatePromptController.requestUpdateDialog(release)
-                            },
-                            onHomeUpdateBannerDismiss = { release ->
-                                scope.launch {
-                                    UpdatePreferences.dismissRelease(context, release.tagName)
-                                }
-                            },
-                            graceExpiresAtUtcMs = graceExpiresAtUtcMs,
-                            primaryFocusRequester = if (isTelevision) contentFocusRequester else null,
-                            traffic = traffic,
-                            currentPlanName = accessState.quota.currentPlanName,
-                        )
-                    }
-                }
+                VpnStatusScreen(
+                    state = vpnState,
+                    onConnectClick = onConnectFromHome,
+                    onDisconnectClick = onRequestDisconnect,
+                    onPauseClick = onRequestPause,
+                    onResumeClick = onRequestResume,
+                    homeUpdateBanner = homeUpdateBanner,
+                    onHomeUpdateBannerAction = { release ->
+                        UpdatePromptController.requestUpdateDialog(release)
+                    },
+                    onHomeUpdateBannerDismiss = { release ->
+                        scope.launch {
+                            UpdatePreferences.dismissRelease(context, release.tagName)
+                        }
+                    },
+                    graceExpiresAtUtcMs = graceExpiresAtUtcMs,
+                    primaryFocusRequester = if (isTelevision) contentFocusRequester else null,
+                    traffic = traffic,
+                    currentPlanName = accessState.quota.currentPlanName,
+                    cornerAction = {
+                        if (announcements != null) {
+                            AnnouncementsBell(
+                                center = announcements,
+                                onClick = { showAnnouncements = true },
+                                // Its own circle keeps the icon readable over scrolled content.
+                                modifier = Modifier
+                                    .padding(start = 8.dp, top = 4.dp)
+                                    .background(
+                                        MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.9f),
+                                        CircleShape,
+                                    ),
+                            )
+                        }
+                    },
+                )
             }
             MainTab.Access -> AccessScreen(
                 state = accessState,
@@ -214,6 +224,8 @@ fun MainScreen(
                 onLogout = onLogout,
                 themeMode = themeMode,
                 onThemeModeChange = onThemeModeChange,
+                newYearThemeEnabled = newYearThemeEnabled,
+                onNewYearThemeEnabledChange = onNewYearThemeEnabledChange,
                 appLocale = appLocale,
                 onAppLocaleChange = onAppLocaleChange,
                 primaryFocusRequester = if (isTelevision) contentFocusRequester else null,
@@ -250,7 +262,9 @@ fun MainScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
+                    .background(MaterialTheme.colorScheme.background)
             ) {
+                NewYearSnow(Modifier.matchParentSize())
                 TabContent()
             }
         }
@@ -283,7 +297,8 @@ fun MainScreen(
                 }
             }
         ) { innerPadding ->
-            Box(modifier = Modifier.padding(innerPadding)) {
+            Box(modifier = Modifier.padding(innerPadding).fillMaxSize()) {
+                NewYearSnow(Modifier.matchParentSize())
                 TabContent()
             }
         }

@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Novoročný motív</string>
+    <string name="theme_new_year_subtitle">Zapína sa automaticky v decembri, januári a februári</string>
+    <string name="new_year_off_title">Bez sviatkov?</string>
+    <string name="new_year_off_text">Žiadny sneh, žiadne gule.</string>
+    <string name="new_year_off_keep">Nechať vypnuté</string>
+    <string name="new_year_off_restore">Vrátiť sviatky</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>

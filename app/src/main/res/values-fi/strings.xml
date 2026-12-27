@@ -91,6 +91,12 @@
     <string name="theme_light">Vaalea</string>
     <string name="theme_dark">Tumma</string>
     <string name="theme_system">Järjestelmä</string>
+    <string name="theme_new_year">Uudenvuoden teema</string>
+    <string name="theme_new_year_subtitle">Käyttöön automaattisesti joulu-, tammi- ja helmikuussa</string>
+    <string name="new_year_off_title">Ei juhlatuulella?</string>
+    <string name="new_year_off_text">Ei lunta, ei joulupalloja.</string>
+    <string name="new_year_off_keep">Pidä pois päältä</string>
+    <string name="new_year_off_restore">Palauta juhla</string>
     <string name="settings_device">Laite</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">Ladataan…</string>

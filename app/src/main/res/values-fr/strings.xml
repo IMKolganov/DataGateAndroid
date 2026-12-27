@@ -91,6 +91,12 @@
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
     <string name="theme_system">Système</string>
+    <string name="theme_new_year">Thème du Nouvel An</string>
+    <string name="theme_new_year_subtitle">S’active automatiquement en décembre, janvier et février</string>
+    <string name="new_year_off_title">Pas d’humeur à fêter ?</string>
+    <string name="new_year_off_text">Ni neige ni boules.</string>
+    <string name="new_year_off_keep">Laisser désactivé</string>
+    <string name="new_year_off_restore">Retrouver la fête</string>
     <string name="settings_device">Appareil</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">Chargement…</string>

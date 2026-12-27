@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Nytårstema</string>
+    <string name="theme_new_year_subtitle">Slås automatisk til i december, januar og februar</string>
+    <string name="new_year_off_title">Ingen julestemning?</string>
+    <string name="new_year_off_text">Ingen sne, ingen kugler.</string>
+    <string name="new_year_off_keep">Lad det være slået fra</string>
+    <string name="new_year_off_restore">Få festen tilbage</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>

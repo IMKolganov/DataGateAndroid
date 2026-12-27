@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Novoroční motiv</string>
+    <string name="theme_new_year_subtitle">Zapíná se automaticky v prosinci, lednu a únoru</string>
+    <string name="new_year_off_title">Bez svátků?</string>
+    <string name="new_year_off_text">Žádný sníh, žádné baňky.</string>
+    <string name="new_year_off_keep">Nechat vypnuté</string>
+    <string name="new_year_off_restore">Vrátit svátky</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>

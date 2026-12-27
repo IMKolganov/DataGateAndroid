@@ -185,6 +185,12 @@
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
     <string name="theme_system">Системная</string>
+    <string name="theme_new_year">Новогодняя тема</string>
+    <string name="theme_new_year_subtitle">Включается сама в декабре, январе и феврале</string>
+    <string name="new_year_off_title">Без праздника?</string>
+    <string name="new_year_off_text">Ни снега, ни шаров.</string>
+    <string name="new_year_off_keep">Пусть так</string>
+    <string name="new_year_off_restore">Вернуть праздник</string>
 
     <string name="settings_device">Устройство</string>
     <string name="settings_installation_id">InstallationId</string>

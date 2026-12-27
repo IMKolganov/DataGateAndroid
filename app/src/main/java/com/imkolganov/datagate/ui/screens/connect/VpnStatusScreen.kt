@@ -1,5 +1,7 @@
 package com.imkolganov.datagate.ui.screens.connect
 
+import com.imkolganov.datagate.ui.theme.screenBackgroundColor
+import com.imkolganov.datagate.ui.theme.NewYearButtonDecorations
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.ui.tooling.preview.Preview
@@ -92,6 +94,8 @@ fun VpnStatusScreen(
     traffic: VpnTrafficUiState = VpnTrafficUiState(),
     /** Active quota plan name from Access; used to hide support CTA for Pro/Unlimited. */
     currentPlanName: String? = null,
+    /** Pinned to the top left corner; the page scrolls underneath it. */
+    cornerAction: @Composable () -> Unit = {},
 ) {
     val engineJournalEnabled by EngineJournal.enabled.collectAsState()
     val engineJournalText by EngineJournal.text.collectAsState()
@@ -213,216 +217,223 @@ fun VpnStatusScreen(
 
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
+        color = screenBackgroundColor(),
+        contentColor = MaterialTheme.colorScheme.onBackground
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(scrollState)
-                .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(24.dp)
-        ) {
-            Spacer(modifier = Modifier.height(8.dp))
-
-            homeUpdateBanner?.let { rel ->
-                HomeUpdateAvailableBanner(
-                    release = rel,
-                    onUpdate = { onHomeUpdateBannerAction(rel) },
-                    onDismiss = { onHomeUpdateBannerDismiss(rel) },
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-            }
-
-            HomeBrandHeader()
-
-            TextButton(
-                onClick = { showReportDialog = true },
-                modifier = Modifier.tvFocusBorder(shape = RoundedCornerShape(8.dp)),
-            ) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ContactSupport,
-                        contentDescription = stringResource(R.string.home_report_issue),
-                        modifier = Modifier.size(22.dp),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                    Text(stringResource(R.string.home_report_issue))
-                }
-            }
-
+        // The corner action floats over the page, so it takes no strip of its own.
+        Box(modifier = Modifier.fillMaxSize()) {
             Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(scrollState)
+                    .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(24.dp)
             ) {
-                Card(
-                    shape = RoundedCornerShape(24.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-                    modifier = Modifier
-                        .padding(horizontal = 8.dp)
-                        .widthIn(max = 520.dp)
+                Spacer(modifier = Modifier.height(8.dp))
+
+                homeUpdateBanner?.let { rel ->
+                    HomeUpdateAvailableBanner(
+                        release = rel,
+                        onUpdate = { onHomeUpdateBannerAction(rel) },
+                        onDismiss = { onHomeUpdateBannerDismiss(rel) },
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+
+                HomeBrandHeader()
+
+                TextButton(
+                    onClick = { showReportDialog = true },
+                    modifier = Modifier.tvFocusBorder(shape = RoundedCornerShape(8.dp)),
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 16.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(14.dp)
-                                .clip(CircleShape)
-                                .background(mainColor)
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Outlined.ContactSupport,
+                            contentDescription = stringResource(R.string.home_report_issue),
+                            modifier = Modifier.size(22.dp),
+                            tint = MaterialTheme.colorScheme.primary
                         )
-
-                        Text(
-                            text = statusTitle,
-                            style = MaterialTheme.typography.titleMedium,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth()
-                        )
-
-                        Text(
-                            text = statusSubtitle,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth()
-                        )
+                        Text(stringResource(R.string.home_report_issue))
                     }
                 }
 
-                if (isConnected && graceSecondsLeft > 0) {
-                    Spacer(modifier = Modifier.height(4.dp))
-                    HomeGraceBanner(secondsLeft = graceSecondsLeft)
-                }
-
-                Box(
-                    modifier = Modifier
-                        .height(40.dp)
-                        .fillMaxWidth(),
-                    contentAlignment = Alignment.Center,
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    if (isConnected && !isPausing && !isResuming) {
-                        TextButton(
-                            onClick = onPauseClick,
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-                            modifier = Modifier.tvFocusBorder(shape = RoundedCornerShape(8.dp)),
+                    Card(
+                        shape = RoundedCornerShape(24.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+                        modifier = Modifier
+                            .padding(horizontal = 8.dp)
+                            .widthIn(max = 520.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 20.dp, vertical = 16.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                            Box(
+                                modifier = Modifier
+                                    .size(14.dp)
+                                    .clip(CircleShape)
+                                    .background(mainColor)
+                            )
+
+                            Text(
+                                text = statusTitle,
+                                style = MaterialTheme.typography.titleMedium,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+
+                            Text(
+                                text = statusSubtitle,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                    }
+
+                    if (isConnected && graceSecondsLeft > 0) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        HomeGraceBanner(secondsLeft = graceSecondsLeft)
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .height(40.dp)
+                            .fillMaxWidth(),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (isConnected && !isPausing && !isResuming) {
+                            TextButton(
+                                onClick = onPauseClick,
+                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
+                                modifier = Modifier.tvFocusBorder(shape = RoundedCornerShape(8.dp)),
                             ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Pause,
-                                    contentDescription = stringResource(R.string.action_pause),
-                                    modifier = Modifier.size(22.dp),
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
-                                Text(stringResource(R.string.action_pause))
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Pause,
+                                        contentDescription = stringResource(R.string.action_pause),
+                                        modifier = Modifier.size(22.dp),
+                                        tint = MaterialTheme.colorScheme.primary
+                                    )
+                                    Text(stringResource(R.string.action_pause))
+                                }
                             }
                         }
                     }
-                }
 
-                Box(
-                    modifier = Modifier
-                        .size(180.dp)
-                        .scale(animatedScale)
-                        .then(
-                            if (primaryFocusRequester != null) {
-                                Modifier.focusRequester(primaryFocusRequester)
-                            } else {
-                                Modifier
+                    NewYearButtonDecorations {
+                        Box(
+                            modifier = Modifier
+                                .size(180.dp)
+                                .scale(animatedScale)
+                                .then(
+                                    if (primaryFocusRequester != null) {
+                                        Modifier.focusRequester(primaryFocusRequester)
+                                    } else {
+                                        Modifier
+                                    }
+                                )
+                                .clip(CircleShape)
+                                .background(color = backgroundColor)
+                                .border(
+                                    width = 2.dp,
+                                    color = mainColor.copy(alpha = 0.6f),
+                                    shape = CircleShape
+                                )
+                                .tvClickable(shape = CircleShape, onClick = onClick),
+                            contentAlignment = Alignment.Center
+                        ) {
+                        Box(
+                            modifier = Modifier
+                                .size(140.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    Brush.radialGradient(
+                                        colors = listOf(mainColor, mainColor.copy(alpha = 0.7f))
+                                    )
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.PowerSettingsNew,
+                                    contentDescription = stringResource(R.string.vpn_power),
+                                    tint = MaterialTheme.colorScheme.onPrimary,
+                                    modifier = Modifier.size(36.dp)
+                                )
+                                Text(
+                                    text = when {
+                                        isConnected -> stringResource(R.string.action_disconnect)
+                                        isPaused -> stringResource(R.string.action_resume)
+                                        isConnecting -> stringResource(R.string.action_cancel)
+                                        else -> stringResource(R.string.action_connect)
+                                    },
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onPrimary
+                                )
                             }
-                        )
-                        .clip(CircleShape)
-                        .background(color = backgroundColor)
-                        .border(
-                            width = 2.dp,
-                            color = mainColor.copy(alpha = 0.6f),
-                            shape = CircleShape
-                        )
-                        .tvClickable(shape = CircleShape, onClick = onClick),
-                    contentAlignment = Alignment.Center
-                ) {
-                Box(
-                    modifier = Modifier
-                        .size(140.dp)
-                        .clip(CircleShape)
-                        .background(
-                            Brush.radialGradient(
-                                colors = listOf(mainColor, mainColor.copy(alpha = 0.7f))
-                            )
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.PowerSettingsNew,
-                            contentDescription = stringResource(R.string.vpn_power),
-                            tint = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.size(36.dp)
-                        )
-                        Text(
-                            text = when {
-                                isConnected -> stringResource(R.string.action_disconnect)
-                                isPaused -> stringResource(R.string.action_resume)
-                                isConnecting -> stringResource(R.string.action_cancel)
-                                else -> stringResource(R.string.action_connect)
-                            },
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onPrimary
-                        )
+                        }
+                    }
                     }
                 }
-            }
-            }
 
-            if (isConnected && traffic.isActive) {
-                LiveTrafficCard(traffic = traffic)
-            }
+                if (isConnected && traffic.isActive) {
+                    LiveTrafficCard(traffic = traffic)
+                }
 
-            val showSupportProject =
-                isConnected && shouldShowSupportProjectCta(currentPlanName)
-            if (showSupportProject) {
-                HomeSupportProjectBanner(
-                    onOpenBot = { openUrl(telegramBotSupportUrl) },
+                val showSupportProject =
+                    isConnected && shouldShowSupportProjectCta(currentPlanName)
+                if (showSupportProject) {
+                    HomeSupportProjectBanner(
+                        onOpenBot = { openUrl(telegramBotSupportUrl) },
+                    )
+                }
+
+                Text(
+                    modifier = Modifier
+                        .widthIn(max = 520.dp)
+                        .padding(horizontal = 8.dp),
+                    text = stringResource(R.string.vpn_home_footer),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+
+                if (engineJournalEnabled) {
+                    EngineJournalCard(
+                        text = engineJournalText,
+                        reconnectCount = state.reconnectCount,
+                        sessionActive = state.isConnectRequested || state.isVpnConnected || state.isVpnPaused,
+                    )
+                }
+
+                if (!showSupportProject) {
+                    HomeTelegramChannelBanner(
+                        onOpenChannel = { openUrl(projectTelegramUrl) },
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
             }
-
-            Text(
-                modifier = Modifier
-                    .widthIn(max = 520.dp)
-                    .padding(horizontal = 8.dp),
-                text = stringResource(R.string.vpn_home_footer),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
-            if (engineJournalEnabled) {
-                EngineJournalCard(
-                    text = engineJournalText,
-                    reconnectCount = state.reconnectCount,
-                    sessionActive = state.isConnectRequested || state.isVpnConnected || state.isVpnPaused,
-                )
-            }
-
-            if (!showSupportProject) {
-                HomeTelegramChannelBanner(
-                    onOpenChannel = { openUrl(projectTelegramUrl) },
-                )
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
+            cornerAction()
         }
     }
 

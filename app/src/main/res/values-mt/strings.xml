@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Tema tas-Sena l-Ġdida</string>
+    <string name="theme_new_year_subtitle">Tinxtegħel awtomatikament f’Diċembru, Jannar u Frar</string>
+    <string name="new_year_off_title">M’intix f’burdata ta’ festa?</string>
+    <string name="new_year_off_text">La borra u lanqas blalen.</string>
+    <string name="new_year_off_keep">Ħallih mitfi</string>
+    <string name="new_year_off_restore">Ġib lura l-festa</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>

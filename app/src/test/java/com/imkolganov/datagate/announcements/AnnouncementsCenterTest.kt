@@ -136,6 +136,81 @@ class AnnouncementsCenterTest {
         assertEquals(listOf(1), center.state.value.items.map { it.id })
     }
 
+    private fun publishWithMarks(vararg marks: Pair<Int, Boolean>) {
+        val items = marks.joinToString(",") { (id, read) -> """{"id":$id,"title":"T","message":"M","isRead":$read}""" }
+        server.enqueue(MockResponse().setBody(envelope(items)))
+    }
+
+    private fun accepted() = server.enqueue(MockResponse().setBody("""{"success":true,"data":true}"""))
+
+    @Test
+    fun announcementReadOnAnotherDeviceIsNotCounted() = runTest {
+        publishWithMarks(2 to false, 1 to true)
+        val center = center()
+
+        center.refresh()
+
+        assertEquals(1, center.state.value.unreadCount)
+    }
+
+    @Test
+    fun openingTheListSendsOnlyWhatTheServerDoesNotKnow() = runTest {
+        publishWithMarks(3 to false, 2 to false, 1 to true)
+        val center = center()
+        center.refresh()
+        accepted()
+
+        center.markAllSeen()
+        center.markAllSeen()
+
+        server.takeRequest()
+        val post = server.takeRequest()
+        assertEquals("/api/announcements/read", post.path)
+        assertEquals("""{"ids":[3,2]}""", post.body.readUtf8())
+        assertEquals(2, server.requestCount)
+        assertEquals(0, center.state.value.unreadCount)
+    }
+
+    @Test
+    fun failedMarkIsSentAgainAfterTheNextRefresh() = runTest {
+        publishWithMarks(1 to false)
+        val center = center()
+        center.refresh()
+        server.enqueue(MockResponse().setResponseCode(500))
+        center.markAllSeen()
+        publishWithMarks(1 to false)
+        accepted()
+
+        center.refresh()
+
+        assertEquals(4, server.requestCount)
+        assertEquals(0, center.state.value.unreadCount)
+    }
+
+    @Test
+    fun olderBackendIsNeverAskedToStoreMarks() = runTest {
+        publish(1)
+        val center = center()
+        center.refresh()
+
+        center.markAllSeen()
+
+        assertEquals(1, server.requestCount)
+    }
+
+    @Test
+    fun signingOutForgetsTheMarks() = runTest {
+        publish(1)
+        val center = center()
+        center.refresh()
+        center.markAllSeen()
+
+        center.reset()
+
+        assertEquals(0, center.state.value.items.size)
+        assertEquals(0, center.state.value.lastSeenId)
+    }
+
     @Test
     fun badgeAndDateCopeWithExtremes() {
         assertEquals("99", badgeText(99))

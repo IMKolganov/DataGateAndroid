@@ -91,6 +91,12 @@
     <string name="theme_light">Jasny</string>
     <string name="theme_dark">Ciemny</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Motyw noworoczny</string>
+    <string name="theme_new_year_subtitle">Włącza się automatycznie w grudniu, styczniu i lutym</string>
+    <string name="new_year_off_title">Bez świętowania?</string>
+    <string name="new_year_off_text">Ani śniegu, ani bombek.</string>
+    <string name="new_year_off_keep">Zostaw wyłączone</string>
+    <string name="new_year_off_restore">Przywróć święta</string>
     <string name="settings_device">Urządzenie</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">Ładowanie…</string>

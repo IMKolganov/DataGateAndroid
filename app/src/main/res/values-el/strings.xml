@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Πρωτοχρονιάτικο θέμα</string>
+    <string name="theme_new_year_subtitle">Ενεργοποιείται αυτόματα τον Δεκέμβριο, τον Ιανουάριο και τον Φεβρουάριο</string>
+    <string name="new_year_off_title">Χωρίς γιορτή;</string>
+    <string name="new_year_off_text">Ούτε χιόνι ούτε μπάλες.</string>
+    <string name="new_year_off_keep">Ας μείνει κλειστό</string>
+    <string name="new_year_off_restore">Φέρε πίσω τη γιορτή</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>

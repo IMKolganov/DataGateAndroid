@@ -91,6 +91,12 @@
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
     <string name="theme_system">النظام</string>
+    <string name="theme_new_year">سمة رأس السنة</string>
+    <string name="theme_new_year_subtitle">تُفعَّل تلقائيًا في ديسمبر ويناير وفبراير</string>
+    <string name="new_year_off_title">لا مزاج للاحتفال؟</string>
+    <string name="new_year_off_text">لا ثلج ولا كرات زينة.</string>
+    <string name="new_year_off_keep">اتركها متوقفة</string>
+    <string name="new_year_off_restore">أعِد أجواء العيد</string>
     <string name="settings_device">الجهاز</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">جارٍ التحميل…</string>

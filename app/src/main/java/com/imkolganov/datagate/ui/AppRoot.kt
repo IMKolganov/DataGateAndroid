@@ -66,6 +66,8 @@ fun AppRoot(
     statsViewModel: StatsViewModel,
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    newYearThemeEnabled: Boolean = true,
+    onNewYearThemeEnabledChange: (Boolean) -> Unit = {},
     appLocale: AppLocale,
     onAppLocaleChange: (AppLocale) -> Unit,
     http: OkHttpClient,
@@ -99,6 +101,8 @@ fun AppRoot(
             statsViewModel = statsViewModel,
             themeMode = themeMode,
             onThemeModeChange = onThemeModeChange,
+            newYearThemeEnabled = newYearThemeEnabled,
+            onNewYearThemeEnabledChange = onNewYearThemeEnabledChange,
             appLocale = appLocale,
             onAppLocaleChange = onAppLocaleChange,
             http = http,
@@ -138,6 +142,8 @@ private fun AppRootContent(
     statsViewModel: StatsViewModel,
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    newYearThemeEnabled: Boolean = true,
+    onNewYearThemeEnabledChange: (Boolean) -> Unit = {},
     appLocale: AppLocale,
     onAppLocaleChange: (AppLocale) -> Unit,
     http: OkHttpClient,
@@ -231,6 +237,7 @@ private fun AppRootContent(
                             clearServerSelection = {
                                 VpnServerSelectionStore.clear(appContext)
                                 accessViewModel.resetSessionLocalState()
+                                announcements.reset()
                             },
                         )
                     },
@@ -259,6 +266,7 @@ private fun AppRootContent(
                         clearServerSelection = {
                             VpnServerSelectionStore.clear(appContext)
                             accessViewModel.resetSessionLocalState()
+                            announcements.reset()
                         },
                     )
                 },
@@ -269,6 +277,8 @@ private fun AppRootContent(
                 statsViewModel = statsViewModel,
                 themeMode = themeMode,
                 onThemeModeChange = onThemeModeChange,
+                newYearThemeEnabled = newYearThemeEnabled,
+                onNewYearThemeEnabledChange = onNewYearThemeEnabledChange,
                 appLocale = appLocale,
                 onAppLocaleChange = onAppLocaleChange,
                 announcements = announcements,

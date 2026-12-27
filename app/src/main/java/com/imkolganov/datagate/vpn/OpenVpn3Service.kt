@@ -17,7 +17,7 @@ import android.os.Build
 import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import com.imkolganov.datagate.DataGateApp
-import com.imkolganov.datagate.MainActivity
+import com.imkolganov.datagate.DataGateActivity
 import com.imkolganov.datagate.R
 import com.imkolganov.datagate.freetier.FreeTierComplianceController
 import com.imkolganov.datagate.freetier.isDisconnectAttributableToGraceExpiry
@@ -266,7 +266,7 @@ class OpenVpn3Service : VpnService() {
             getString(R.string.action_pause)
         }
 
-        val openAppIntent = Intent(this, MainActivity::class.java).apply {
+        val openAppIntent = Intent(this, DataGateActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
 

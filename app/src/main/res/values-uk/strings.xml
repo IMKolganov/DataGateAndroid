@@ -101,6 +101,12 @@
     <string name="theme_light">Світла</string>
     <string name="theme_dark">Темна</string>
     <string name="theme_system">Системна</string>
+    <string name="theme_new_year">Новорічна тема</string>
+    <string name="theme_new_year_subtitle">Вмикається сама в грудні, січні та лютому</string>
+    <string name="new_year_off_title">Без свята?</string>
+    <string name="new_year_off_text">Ні снігу, ні куль.</string>
+    <string name="new_year_off_keep">Нехай так</string>
+    <string name="new_year_off_restore">Повернути свято</string>
 
     <string name="settings_device">Пристрій</string>
     <string name="settings_installation_id">InstallationId</string>

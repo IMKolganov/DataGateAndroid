@@ -127,7 +127,7 @@ fun AnnouncementsScreen(center: AnnouncementsCenter, onBack: () -> Unit) {
                 item(key = "empty") { Text(stringResource(R.string.announcements_empty)) }
             }
             items(state.items, key = { it.id }) { announcement ->
-                AnnouncementCard(announcement, isNew = announcement.id > seenBefore.intValue)
+                AnnouncementCard(announcement, isNew = announcement.isRead != true && announcement.id > seenBefore.intValue)
             }
         }
     }

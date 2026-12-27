@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Temang Bagong Taon</string>
+    <string name="theme_new_year_subtitle">Awtomatikong bumubukas tuwing Disyembre, Enero at Pebrero</string>
+    <string name="new_year_off_title">Walang gana magdiwang?</string>
+    <string name="new_year_off_text">Walang niyebe, walang palamuti.</string>
+    <string name="new_year_off_keep">Hayaang naka-off</string>
+    <string name="new_year_off_restore">Ibalik ang saya</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>

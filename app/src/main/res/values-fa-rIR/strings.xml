@@ -91,6 +91,12 @@
     <string name="theme_light">روشن</string>
     <string name="theme_dark">تیره</string>
     <string name="theme_system">سیستم</string>
+    <string name="theme_new_year">پوستهٔ سال نو</string>
+    <string name="theme_new_year_subtitle">در دسامبر، ژانویه و فوریه خودکار فعال می‌شود</string>
+    <string name="new_year_off_title">حال‌وهوای جشن ندارید؟</string>
+    <string name="new_year_off_text">نه برف، نه گوی تزیینی.</string>
+    <string name="new_year_off_keep">خاموش بماند</string>
+    <string name="new_year_off_restore">جشن را برگردان</string>
     <string name="settings_device">دستگاه</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">در حال بارگذاری…</string>

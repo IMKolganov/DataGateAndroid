@@ -44,12 +44,26 @@
         android:theme="@style/Theme.DataGateAndroid">
 
         <activity
-            android:name=".MainActivity"
+            android:name=".DataGateActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:label="@string/app_name"
             android:banner="@drawable/tv_banner"
             android:theme="@style/Theme.DataGateAndroid">
+        </activity>
+
+        <!-- Launcher entries; LauncherIconSwitcher keeps exactly one of the two enabled.
+             The regular one keeps the name MainActivity, which home screen shortcuts made by
+             earlier versions point to. Do not rename it. -->
+        <activity-alias
+            android:name=".MainActivity"
+            android:targetActivity=".DataGateActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:banner="@drawable/tv_banner"
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -58,7 +72,27 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+
+        <!-- Launcher entry; LauncherIconSwitcher keeps exactly one of the two enabled. -->
+        <activity-alias
+            android:name=".LauncherNewYear"
+            android:targetActivity=".DataGateActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_new_year"
+            android:roundIcon="@mipmap/ic_launcher_new_year"
+            android:banner="@drawable/tv_banner"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <service
             android:name=".vpn.OpenVpn3Service"

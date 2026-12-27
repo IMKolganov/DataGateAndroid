@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Novogodišnja tema</string>
+    <string name="theme_new_year_subtitle">Automatski se uključuje u prosincu, siječnju i veljači</string>
+    <string name="new_year_off_title">Bez blagdana?</string>
+    <string name="new_year_off_text">Ni snijega ni kuglica.</string>
+    <string name="new_year_off_keep">Ostavi isključeno</string>
+    <string name="new_year_off_restore">Vrati blagdan</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>

@@ -195,6 +195,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">New Year theme</string>
+    <string name="theme_new_year_subtitle">Turns on automatically in December, January and February</string>
+    <string name="new_year_off_title">Not in a festive mood?</string>
+    <string name="new_year_off_text">No snow, no baubles.</string>
+    <string name="new_year_off_keep">Keep it off</string>
+    <string name="new_year_off_restore">Bring back the holiday</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>

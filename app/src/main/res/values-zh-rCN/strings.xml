@@ -91,6 +91,12 @@
     <string name="theme_light">浅色</string>
     <string name="theme_dark">深色</string>
     <string name="theme_system">系统</string>
+    <string name="theme_new_year">新年主题</string>
+    <string name="theme_new_year_subtitle">在 12 月、1 月和 2 月自动开启</string>
+    <string name="new_year_off_title">没心情过节？</string>
+    <string name="new_year_off_text">没有雪花，也没有彩球。</string>
+    <string name="new_year_off_keep">保持关闭</string>
+    <string name="new_year_off_restore">找回节日气氛</string>
     <string name="settings_device">设备</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">加载中…</string>

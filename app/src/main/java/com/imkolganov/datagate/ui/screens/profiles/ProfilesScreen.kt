@@ -1,5 +1,6 @@
 package com.imkolganov.datagate.ui.screens.profiles
 
+import com.imkolganov.datagate.ui.theme.screenBackgroundColor
 import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -126,6 +127,8 @@ fun ProfilesScreen(
     }
 
     Scaffold(
+        containerColor = screenBackgroundColor(),
+        contentColor = MaterialTheme.colorScheme.onBackground,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
             Box {
