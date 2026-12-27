@@ -554,4 +554,9 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">앱 목록을 공유할까요?</string>
+    <string name="installed_apps_consent_message">VPN에서 제외할 앱을 추천하기 위해 DataGate는 앱이 시작될 때마다 이 기기에 설치된 앱의 이름과 패키지 ID를 백그라운드에서 DataGate 서버로 보낼 수 있습니다. 목록은 계정에 연결됩니다. 설정에서 끌 수 있습니다.</string>
+    <string name="installed_apps_consent_allow">허용</string>
+    <string name="installed_apps_consent_decline">사양할게요</string>
+    <string name="installed_apps_share_switch">설치된 앱 목록 보내기</string>
 </resources>

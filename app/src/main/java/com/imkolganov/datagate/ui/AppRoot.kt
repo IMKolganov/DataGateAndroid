@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.imkolganov.datagate.BuildConfig
+import com.imkolganov.datagate.apps.InstalledAppsSync
 import com.imkolganov.datagate.R
 import com.imkolganov.datagate.auth.AdminTotpGate
 import com.imkolganov.datagate.auth.AuthUiState
@@ -66,6 +67,7 @@ fun AppRoot(
     onAppLocaleChange: (AppLocale) -> Unit,
     http: OkHttpClient,
     freeTierApi: FreeTierApi,
+    installedAppsSync: InstalledAppsSync,
     openUpdateFromNotificationPending: Boolean,
     onConsumedOpenUpdateFromNotification: () -> Unit,
 ) {
@@ -101,6 +103,7 @@ fun AppRoot(
             authState = authState,
             appContext = appContext,
         )
+        InstalledAppsSharingHost(isLoggedIn = authState.isLoggedIn, sync = installedAppsSync)
         ClientOutdatedDialog()
     }
 }

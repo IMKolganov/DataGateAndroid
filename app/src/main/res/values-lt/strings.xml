@@ -572,4 +572,9 @@ Galite atidaryti leidimo puslapį arba atsisiųsti APK.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Bendrinti programų sąrašą?</string>
+    <string name="installed_apps_consent_message">Kad galėtų rekomenduoti, kurias programas neįtraukti į VPN, „DataGate“ gali fone kiekvieną kartą paleidžiant programą siųsti į „DataGate“ serverį šiame įrenginyje įdiegtų programų pavadinimus ir paketų ID. Sąrašas susiejamas su jūsų paskyra. Tai galite išjungti nustatymuose.</string>
+    <string name="installed_apps_consent_allow">Leisti</string>
+    <string name="installed_apps_consent_decline">Ne, ačiū</string>
+    <string name="installed_apps_share_switch">Siųsti įdiegtų programų sąrašą</string>
 </resources>

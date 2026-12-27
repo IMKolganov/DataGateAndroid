@@ -554,4 +554,9 @@ Je kunt de releasepagina openen of de APK downloaden.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Je app-lijst delen?</string>
+    <string name="installed_apps_consent_message">Om aan te raden welke apps je buiten de VPN kunt houden, kan DataGate bij elke start op de achtergrond de namen en pakket-ID\'s van de apps op dit apparaat naar de DataGate-server sturen. De lijst wordt aan je account gekoppeld. Je kunt dit uitschakelen in Instellingen.</string>
+    <string name="installed_apps_consent_allow">Toestaan</string>
+    <string name="installed_apps_consent_decline">Nee, bedankt</string>
+    <string name="installed_apps_share_switch">Lijst met geïnstalleerde apps verzenden</string>
 </resources>

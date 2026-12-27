@@ -554,4 +554,9 @@ Sürüm sayfasını açabilir veya APK’yı indirebilirsiniz.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Uygulama listeniz paylaşılsın mı?</string>
+    <string name="installed_apps_consent_message">DataGate, hangi uygulamaların VPN dışında bırakılacağını önerebilmek için bu cihazda yüklü uygulamaların adlarını ve paket kimliklerini, uygulama her başladığında arka planda DataGate sunucusuna gönderebilir. Liste hesabınıza bağlanır. Bunu Ayarlar\'dan kapatabilirsiniz.</string>
+    <string name="installed_apps_consent_allow">İzin ver</string>
+    <string name="installed_apps_consent_decline">Hayır, teşekkürler</string>
+    <string name="installed_apps_share_switch">Yüklü uygulama listesini gönder</string>
 </resources>

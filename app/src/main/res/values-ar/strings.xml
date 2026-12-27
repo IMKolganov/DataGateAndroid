@@ -553,4 +553,9 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">هل تريد مشاركة قائمة تطبيقاتك؟</string>
+    <string name="installed_apps_consent_message">لاقتراح التطبيقات التي ينبغي استثناؤها من VPN، يمكن لتطبيق DataGate أن يرسل إلى خادم DataGate، في الخلفية عند كل تشغيل، أسماء التطبيقات المثبّتة على هذا الجهاز ومعرّفات حزمها. ترتبط القائمة بحسابك. يمكنك إيقاف ذلك من الإعدادات.</string>
+    <string name="installed_apps_consent_allow">سماح</string>
+    <string name="installed_apps_consent_decline">لا، شكرًا</string>
+    <string name="installed_apps_share_switch">إرسال قائمة التطبيقات المثبّتة</string>
 </resources>

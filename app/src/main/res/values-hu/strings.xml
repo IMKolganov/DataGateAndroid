@@ -572,4 +572,9 @@ Megnyithatja a kiadási oldalt vagy letöltheti az APK-t.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Megosztja az alkalmazáslistát?</string>
+    <string name="installed_apps_consent_message">Hogy javaslatot tehessen, mely alkalmazásokat érdemes kizárni a VPN-ből, a DataGate minden indításkor a háttérben elküldheti a DataGate szerverre az eszközre telepített alkalmazások nevét és csomagazonosítóját. A lista a fiókjához kapcsolódik. Ezt a Beállításokban kikapcsolhatja.</string>
+    <string name="installed_apps_consent_allow">Engedélyezés</string>
+    <string name="installed_apps_consent_decline">Nem, köszönöm</string>
+    <string name="installed_apps_share_switch">Telepített alkalmazások listájának küldése</string>
 </resources>
