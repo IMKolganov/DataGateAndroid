@@ -571,4 +571,11 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Споделяне на списъка с приложения?</string>
+    <string name="installed_apps_consent_message">За да препоръчва кои приложения да изключите от VPN, DataGate може на заден план при всяко стартиране да изпраща до сървъра на DataGate имената и идентификаторите на пакетите на приложенията, инсталирани на това устройство. Списъкът е свързан с вашия акаунт. Можете да изключите това в настройките.</string>
+    <string name="installed_apps_consent_allow">Разреши</string>
+    <string name="installed_apps_consent_decline">Не, благодаря</string>
+    <string name="installed_apps_share_switch">Изпращане на списъка с приложения</string>
+    <string name="recommended_bypass_switch">Препоръчани изключения</string>
+    <string name="recommended_bypass_summary">Приложенията, които работят зле през VPN, се добавят автоматично към изключенията и се свързват директно.</string>
 </resources>

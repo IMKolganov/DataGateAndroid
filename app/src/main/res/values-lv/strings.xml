@@ -572,4 +572,11 @@ Varat atvērt laidiena lapu vai lejupielādēt APK.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Vai kopīgot lietotņu sarakstu?</string>
+    <string name="installed_apps_consent_message">Lai ieteiktu, kuras lietotnes izslēgt no VPN, DataGate katrā palaišanas reizē fonā var nosūtīt uz DataGate serveri šajā ierīcē instalēto lietotņu nosaukumus un pakotņu ID. Saraksts ir saistīts ar jūsu kontu. To var izslēgt iestatījumos.</string>
+    <string name="installed_apps_consent_allow">Atļaut</string>
+    <string name="installed_apps_consent_decline">Nē, paldies</string>
+    <string name="installed_apps_share_switch">Sūtīt instalēto lietotņu sarakstu</string>
+    <string name="recommended_bypass_switch">Ieteicamie izņēmumi</string>
+    <string name="recommended_bypass_summary">Lietotnes, kas slikti darbojas caur VPN, tiek automātiski pievienotas izņēmumiem un savienojas tieši.</string>
 </resources>

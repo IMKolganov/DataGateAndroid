@@ -29,3 +29,22 @@ internal object BridgeIdleProbePolicy {
 
     fun formatIdleReason(idleForMs: Long): String = "wss_stall:${idleForMs}ms"
 }
+
+/** One instance per bridge. Consecutive writes cannot extend the first unanswered write's deadline. */
+internal class BridgeReplyWatchdog {
+    private val pendingSince = java.util.concurrent.atomic.AtomicLong(-1L)
+
+    fun outbound(nowMs: Long) {
+        pendingSince.compareAndSet(-1L, nowMs)
+    }
+
+    fun inbound() {
+        pendingSince.set(-1L)
+    }
+
+    fun stalledFor(nowMs: Long): Long? {
+        val since = pendingSince.get()
+        if (since < 0 || nowMs - since < BridgeIdleProbePolicy.IDLE_TIMEOUT_MS) return null
+        return nowMs - since
+    }
+}

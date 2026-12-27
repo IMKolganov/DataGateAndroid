@@ -554,4 +554,11 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">要分享您的應用程式清單嗎？</string>
+    <string name="installed_apps_consent_message">為了建議哪些應用程式應排除在 VPN 之外，DataGate 可以在每次啟動時於背景將本裝置上已安裝應用程式的名稱與套件 ID 傳送至 DataGate 伺服器。清單會與您的帳戶連結。您可以在「設定」中關閉此功能。</string>
+    <string name="installed_apps_consent_allow">允許</string>
+    <string name="installed_apps_consent_decline">不用了</string>
+    <string name="installed_apps_share_switch">傳送已安裝應用程式清單</string>
+    <string name="recommended_bypass_switch">建議排除項目</string>
+    <string name="recommended_bypass_summary">在 VPN 下運作不佳的應用程式會自動加入排除清單，並直接連線。</string>
 </resources>

@@ -554,4 +554,11 @@ Anda dapat membuka halaman rilis atau mengunduh APK.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Bagikan daftar aplikasi Anda?</string>
+    <string name="installed_apps_consent_message">Untuk merekomendasikan aplikasi yang sebaiknya dikecualikan dari VPN, DataGate dapat mengirim nama dan ID paket aplikasi yang terpasang di perangkat ini ke server DataGate, di latar belakang setiap kali aplikasi dimulai. Daftar ini ditautkan ke akun Anda. Anda dapat menonaktifkannya di Setelan.</string>
+    <string name="installed_apps_consent_allow">Izinkan</string>
+    <string name="installed_apps_consent_decline">Tidak, terima kasih</string>
+    <string name="installed_apps_share_switch">Kirim daftar aplikasi terpasang</string>
+    <string name="recommended_bypass_switch">Pengecualian yang disarankan</string>
+    <string name="recommended_bypass_summary">Aplikasi yang kurang berfungsi lewat VPN otomatis ditambahkan ke pengecualian dan terhubung langsung.</string>
 </resources>

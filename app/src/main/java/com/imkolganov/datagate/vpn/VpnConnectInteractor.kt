@@ -1,6 +1,10 @@
 package com.imkolganov.datagate.vpn
 
 import OvpnApiClient
+import com.imkolganov.datagate.servers.BestServerResult
+import com.imkolganov.datagate.servers.VpnServerConnectPolicy
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import android.content.Context
 import android.net.Uri
 import android.os.Build
@@ -33,12 +37,20 @@ class VpnConnectInteractor(
     private val profilesRepository: LocalVpnProfilesRepository? = null,
 ) {
     private val isConnecting = AtomicBoolean(false)
+    private val recovery = CatalogRecovery(vpnController::hasPhysicalNetwork, vpnController::stopForRecovery, {
+        VpnServerConnectPolicy.recoveryCandidates(serversRepository.listServersWithStatus())
+    }, { connectCatalog(VpnConnectSource.Home, it) }, android.os.SystemClock::elapsedRealtime)
+
+    init { vpnController.recovery = recovery }
 
     /**
      * Starts VPN. [VpnConnectSource.Home] always picks the best online WSS server (lowest clients).
      * [VpnConnectSource.Access] uses [VpnServerSelectionStore] (AUTO = best server, MANUAL = selected id).
      */
-    suspend fun connect(source: VpnConnectSource = VpnConnectSource.Access) {
+    suspend fun connect(source: VpnConnectSource = VpnConnectSource.Access) =
+        connectCatalog(source, null)
+
+    private suspend fun connectCatalog(source: VpnConnectSource, replacement: BestServerResult?) {
         if (!isConnecting.compareAndSet(false, true)) {
             VpnDebugLogger.event("ui.connect", "ignored_already_in_progress", mapOf("source" to source.name))
             VpnDebugLogger.w("OpenVPN3", "Connect ignored: already in progress")
@@ -54,8 +66,9 @@ class VpnConnectInteractor(
                     ServerSelectionMode.MANUAL -> VpnServerSelectionStore.getSelectedServerId(appContext)
                 }
             }
+            if (replacement == null) recovery.begin(preferredServerId == null)
             val res = appContext.resources
-            val best = if (preferredServerId == null) {
+            val best = replacement ?: if (preferredServerId == null) {
                 vpnController.showStatus(
                     "SELECTING_SERVER",
                     res.getString(R.string.vpn_selecting_best_server)
@@ -81,6 +94,7 @@ class VpnConnectInteractor(
                         return
                     }
                     is ManualServerResolve.QuotaPlanBlocked -> {
+                        recovery.finish("QuotaExceeded", "QuotaExceeded")
                         vpnController.showError(
                             res.getString(
                                 R.string.vpn_server_quota_blocked,
@@ -98,11 +112,13 @@ class VpnConnectInteractor(
                     }
                 }
             }
+            recovery.selected(best)
             val serverName = best.name
             VpnDebugLogger.d("OpenVPN3", "Selected serverId=${best.serverId} type=${best.serverType}")
             vpnController.notifyServerSelectedForConnection(
                 best.serverId,
-                serverName ?: res.getString(R.string.vpn_fallback_server_name)
+                serverName ?: res.getString(R.string.vpn_fallback_server_name),
+                persistSelection = replacement == null
             )
 
             if (best.serverType == VpnServerType.Xray) {
@@ -251,6 +267,7 @@ class VpnConnectInteractor(
                     "delivery" to routePlan.delivery.name,
                 ),
             )
+            currentCoroutineContext().ensureActive()
             ExcludeRouteSession.publish(connectionRoutes, ipListSettings)
             vpnController.startWithConfig(
                 configText = routePlan.config,
@@ -260,6 +277,10 @@ class VpnConnectInteractor(
                 transport = transport,
             )
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) throw t
+            if (t is IllegalStateException && t.message == "No online servers available")
+                recovery.finish("NoEligibleServers", "NoEligibleServers")
+            else recovery.preparationFailed()
             VpnDebugLogger.event(
                 category = "ui.connect",
                 action = "failed",
@@ -282,6 +303,7 @@ class VpnConnectInteractor(
      * Connects using a user-imported local profile (always [VpnTransport.Direct]).
      */
     suspend fun connectFromLocalProfile(profileId: String) {
+        recovery.cancel()
         val repo = profilesRepository
         if (repo == null) {
             vpnController.showError(appContext.getString(R.string.profiles_error_unavailable))
@@ -450,6 +472,7 @@ class VpnConnectInteractor(
                 "dnsIdentityEnabled" to dnsPlan.dnsIdentityEnabled,
             ),
         )
+        currentCoroutineContext().ensureActive()
         vpnController.startWithXrayConfig(
             configText = normalized,
             bypassRoutes = routePlan.androidExcludedRoutes,

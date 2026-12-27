@@ -554,4 +554,11 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">アプリ一覧を共有しますか？</string>
+    <string name="installed_apps_consent_message">VPN から除外するアプリを提案するために、DataGate はアプリの起動のたびに、このデバイスにインストールされているアプリの名前とパッケージ ID をバックグラウンドで DataGate サーバーに送信できます。一覧はお使いのアカウントに関連付けられます。この機能は設定でオフにできます。</string>
+    <string name="installed_apps_consent_allow">許可する</string>
+    <string name="installed_apps_consent_decline">許可しない</string>
+    <string name="installed_apps_share_switch">インストール済みアプリの一覧を送信</string>
+    <string name="recommended_bypass_switch">おすすめの除外設定</string>
+    <string name="recommended_bypass_summary">VPN 経由では正しく動作しにくいアプリは自動的に除外に追加され、直接接続します。</string>
 </resources>

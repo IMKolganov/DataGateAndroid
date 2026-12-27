@@ -207,6 +207,7 @@ class OpenVpnServersApi(
             isEnableWss = o.optBoolean("isEnableWss", o.optBoolean("IsEnableWss", false)),
             createDate = o.optStringOrNull("createDate") ?: o.optStringOrNull("CreateDate"),
             lastUpdate = o.optStringOrNull("lastUpdate") ?: o.optStringOrNull("LastUpdate"),
+            isDisabled = o.optBoolean("isDisabled", o.optBoolean("IsDisabled", false)),
             isDeleted = o.optBoolean("isDeleted", o.optBoolean("IsDeleted", false)),
             dcoIsEnabled = o.optBooleanOrNull("dcoIsEnabled") ?: o.optBooleanOrNull("DcoIsEnabled"),
             tags = tags,

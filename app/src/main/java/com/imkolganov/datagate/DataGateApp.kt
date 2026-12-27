@@ -36,6 +36,9 @@ class DataGateApp : Application() {
         migrateLegacyAuthSessionIfNeeded()
         crashLogger = CrashLogger(this)
         crashLogger.install()
+        com.imkolganov.datagate.vpn.ClientDiagnostics.start(
+            noBackupFilesDir, BuildConfig.BACKEND_BASE_URL, BuildConfig.VERSION_NAME, Build.VERSION.RELEASE
+        )
         CrashUploadWorkScheduler.enqueue(this)
 
         vpnDebugLogger = VpnDebugLogger(this)

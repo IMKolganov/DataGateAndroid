@@ -572,4 +572,11 @@ Tista’ tiftaħ il-paġna tar-rilaxx jew tniżżel l-APK.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Taqsam il-lista tal-apps?</string>
+    <string name="installed_apps_consent_message">Biex jirrakkomanda liema apps għandek teskludi mill-VPN, DataGate jista\' jibgħat lis-server ta\' DataGate, fl-isfond kull darba li tinfetaħ l-app, l-ismijiet u l-ID tal-pakketti tal-apps installati fuq dan l-apparat. Il-lista hija marbuta mal-kont tiegħek. Tista\' titfi dan fis-Settings.</string>
+    <string name="installed_apps_consent_allow">Ippermetti</string>
+    <string name="installed_apps_consent_decline">Le, grazzi</string>
+    <string name="installed_apps_share_switch">Ibgħat il-lista tal-apps installati</string>
+    <string name="recommended_bypass_switch">Esklużjonijiet rakkomandati</string>
+    <string name="recommended_bypass_summary">L-apps li ma jaħdmux tajjeb fuq VPN jiżdiedu awtomatikament mal-esklużjonijiet u jikkonnettjaw direttament.</string>
 </resources>

@@ -582,4 +582,11 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
+    <string name="installed_apps_consent_title">Share your app list?</string>
+    <string name="installed_apps_consent_message">To recommend which apps to exclude from the VPN, DataGate can send the names and package IDs of the apps installed on this device to the DataGate server, in the background each time the app starts. The list is linked to your account. You can turn this off in Settings.</string>
+    <string name="installed_apps_consent_allow">Allow</string>
+    <string name="installed_apps_consent_decline">No thanks</string>
+    <string name="installed_apps_share_switch">Send installed apps list</string>
+    <string name="recommended_bypass_switch">Recommended exclusions</string>
+    <string name="recommended_bypass_summary">Apps that work poorly over VPN are added to the exclusions automatically and connect directly.</string>
 </resources>

@@ -64,9 +64,9 @@ android {
         applicationId = "com.imkolganov.datagate"
         minSdk = 24
         targetSdk = 36
-        versionCode = 20
+        versionCode = 22
         // Keep native-openvpn3/CMakeLists.txt DATAGATE_OPENVPN_VERSION in sync with versionName.
-        versionName = "1.0.20"
+        versionName = "1.0.22"
 
         val githubRepo = (project.findProperty("github.repo") as String?)?.trim()?.takeIf { it.isNotEmpty() }
             ?: "IMKolganov/DataGateAndroid"
@@ -227,5 +227,6 @@ dependencies {
     implementation(libs.vico.compose.m3)
     implementation(libs.androidx.lifecycle.runtime.compose)
     testImplementation(libs.okhttp.mockwebserver)
+    testImplementation(libs.androidx.work.testing)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 }

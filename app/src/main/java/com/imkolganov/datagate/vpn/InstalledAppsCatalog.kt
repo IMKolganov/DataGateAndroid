@@ -27,7 +27,13 @@ object InstalledAppsCatalog {
     private const val TAG = "InstalledApps"
 
     /** Blocking package-manager work; call from a background dispatcher. */
-    fun loadNetworkApps(context: Context): List<InstalledAppInfo> {
+    fun loadNetworkApps(context: Context): List<InstalledAppInfo> =
+        load(context) { it.requestedPermissions?.contains(Manifest.permission.INTERNET) == true }
+
+    /** Every installed app except this one. Same threading rules as [loadNetworkApps]. */
+    fun loadAllApps(context: Context): List<InstalledAppInfo> = load(context) { true }
+
+    private fun load(context: Context, include: (PackageInfo) -> Boolean): List<InstalledAppInfo> {
         val pm = context.packageManager
         val packages = runCatching { installedPackagesWithPermissions(pm) }
             .onFailure { VpnDebugLogger.w(TAG, "getInstalledPackages failed", it) }
@@ -35,7 +41,7 @@ object InstalledAppsCatalog {
 
         return packages.asSequence()
             .filter { it.packageName != context.packageName }
-            .filter { it.requestedPermissions?.contains(Manifest.permission.INTERNET) == true }
+            .filter(include)
             .mapNotNull { info ->
                 val appInfo = info.applicationInfo ?: return@mapNotNull null
                 InstalledAppInfo(
