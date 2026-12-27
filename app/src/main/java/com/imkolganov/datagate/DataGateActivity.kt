@@ -1,5 +1,6 @@
 package com.imkolganov.datagate
 
+import com.imkolganov.datagate.ui.theme.LauncherIconSwitcher
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -33,7 +34,9 @@ import com.imkolganov.datagate.ui.theme.AppLocale
 import com.imkolganov.datagate.ui.theme.DataGateAndroidTheme
 import com.imkolganov.datagate.ui.theme.LanguagePreferenceStore
 import com.imkolganov.datagate.ui.theme.ThemeMode
+import com.imkolganov.datagate.ui.theme.NewYearThemePreferenceStore
 import com.imkolganov.datagate.ui.theme.ThemePreferenceStore
+import com.imkolganov.datagate.ui.theme.isNewYearSeason
 import com.imkolganov.datagate.vpn.VpnConnectInteractor
 import com.imkolganov.datagate.vpn.VpnConnectSource
 import com.imkolganov.datagate.vpn.VpnController
@@ -42,7 +45,7 @@ import com.imkolganov.datagate.vpn.VpnStatusUiState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-class MainActivity : AppCompatActivity() {
+class DataGateActivity : AppCompatActivity() {
 
     companion object {
         private const val TAG = "OpenVPN3"
@@ -53,6 +56,8 @@ class MainActivity : AppCompatActivity() {
     private var vpnState by mutableStateOf(VpnStatusUiState())
     private var authVersion by mutableStateOf(0)
     private var themeMode by mutableStateOf(ThemeMode.SYSTEM)
+    private var newYearThemeEnabled by mutableStateOf(true)
+    private var newYearSeason by mutableStateOf(false)
     private var appLocale by mutableStateOf(AppLocale.SYSTEM)
 
     private lateinit var vpnController: VpnController
@@ -164,11 +169,16 @@ class MainActivity : AppCompatActivity() {
         }
 
         themeMode = ThemePreferenceStore.get(applicationContext)
+        newYearThemeEnabled = NewYearThemePreferenceStore.isEnabled(applicationContext)
+        newYearSeason = isNewYearSeason()
         appLocale = LanguagePreferenceStore.get(applicationContext)
 
         setContent {
             val systemDark = isSystemInDarkTheme()
-            DataGateAndroidTheme(darkTheme = themeMode.resolveDark(systemDark)) {
+            DataGateAndroidTheme(
+                darkTheme = themeMode.resolveDark(systemDark),
+                newYear = newYearSeason && newYearThemeEnabled,
+            ) {
                 AppRoot(
                     authViewModel = authViewModel,
                     tokenStore = graph.tokenStore,
@@ -203,6 +213,11 @@ class MainActivity : AppCompatActivity() {
                         ThemePreferenceStore.save(applicationContext, next)
                         ThemePreferenceStore.apply(applicationContext)
                     },
+                    newYearThemeEnabled = newYearThemeEnabled,
+                    onNewYearThemeEnabledChange = { enabled ->
+                        newYearThemeEnabled = enabled
+                        NewYearThemePreferenceStore.setEnabled(applicationContext, enabled)
+                    },
                     appLocale = appLocale,
                     onAppLocaleChange = { next ->
                         appLocale = next
@@ -210,6 +225,9 @@ class MainActivity : AppCompatActivity() {
                     },
                     http = graph.httpPlain,
                     freeTierApi = graph.freeTierApi,
+                    announcements = graph.announcementsCenter,
+                    installedAppsSync = graph.installedAppsSync,
+                    recommendedBypassSync = graph.recommendedBypassSync,
                     openUpdateFromNotificationPending = pendingOpenUpdateFromNotification,
                     onConsumedOpenUpdateFromNotification = {
                         pendingOpenUpdateFromNotification = false
@@ -217,6 +235,11 @@ class MainActivity : AppCompatActivity() {
                 )
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        newYearSeason = isNewYearSeason()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -248,5 +271,9 @@ class MainActivity : AppCompatActivity() {
     override fun onStop() {
         vpnController.onStop()
         super.onStop()
+        if (!isChangingConfigurations) {
+            LauncherIconSwitcher.syncSplash(this)
+            LauncherIconSwitcher.sync(applicationContext)
+        }
     }
 }

@@ -91,6 +91,12 @@
     <string name="theme_light">Terang</string>
     <string name="theme_dark">Gelap</string>
     <string name="theme_system">Sistem</string>
+    <string name="theme_new_year">Tema Tahun Baru</string>
+    <string name="theme_new_year_subtitle">Aktif otomatis pada Desember, Januari, dan Februari</string>
+    <string name="new_year_off_title">Sedang tidak ingin merayakan?</string>
+    <string name="new_year_off_text">Tanpa salju, tanpa bola hias.</string>
+    <string name="new_year_off_keep">Biarkan mati</string>
+    <string name="new_year_off_restore">Kembalikan suasana pesta</string>
     <string name="settings_device">Perangkat</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">Memuat…</string>
@@ -404,6 +410,8 @@ Anda dapat membuka halaman rilis atau mengunduh APK.</string>
     <string name="error_network_no_internet">Tidak ada koneksi internet. Periksa jaringan Anda dan coba lagi.</string>
     <string name="error_network_timeout">Koneksi melewati batas waktu. Coba lagi.</string>
     <string name="auth_session_expired">Sesi Anda telah berakhir. Silakan masuk lagi.</string>
+    <string name="client_outdated_title">Pembaruan diperlukan</string>
+    <string name="client_outdated_message">Versi DataGate ini tidak lagi didukung oleh server. Perbarui aplikasi.</string>
     <string name="error_network_interrupted">Koneksi jaringan terputus. Coba lagi.</string>
     <string name="error_network_tls">Tidak dapat membuat koneksi aman. Periksa jaringan atau setelan VPN Anda dan coba lagi.</string>
     <string name="home_quick_actions_title">Bantuan &amp; bahasa</string>
@@ -552,4 +560,15 @@ Anda dapat membuka halaman rilis atau mengunduh APK.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Bagikan daftar aplikasi Anda?</string>
+    <string name="installed_apps_consent_message">Untuk merekomendasikan aplikasi yang sebaiknya dikecualikan dari VPN, DataGate dapat mengirim nama dan ID paket aplikasi yang terpasang di perangkat ini ke server DataGate, di latar belakang setiap kali aplikasi dimulai. Daftar ini ditautkan ke akun Anda. Anda dapat menonaktifkannya di Setelan.</string>
+    <string name="installed_apps_consent_allow">Izinkan</string>
+    <string name="installed_apps_consent_decline">Tidak, terima kasih</string>
+    <string name="installed_apps_share_switch">Kirim daftar aplikasi terpasang</string>
+    <string name="recommended_bypass_switch">Pengecualian yang disarankan</string>
+    <string name="recommended_bypass_summary">Aplikasi yang kurang berfungsi lewat VPN otomatis ditambahkan ke pengecualian dan terhubung langsung.</string>
+    <string name="announcements_title">Notifikasi</string>
+    <string name="announcements_empty">Belum ada notifikasi.</string>
+    <string name="announcements_load_failed">Notifikasi tidak dapat dimuat.</string>
+    <string name="announcements_retry">Coba lagi</string>
 </resources>

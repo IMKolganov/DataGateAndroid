@@ -91,6 +91,12 @@
     <string name="theme_light">淺色</string>
     <string name="theme_dark">深色</string>
     <string name="theme_system">系統</string>
+    <string name="theme_new_year">新年主題</string>
+    <string name="theme_new_year_subtitle">在 12 月、1 月和 2 月自動開啟</string>
+    <string name="new_year_off_title">沒心情過節？</string>
+    <string name="new_year_off_text">沒有雪花，也沒有彩球。</string>
+    <string name="new_year_off_keep">保持關閉</string>
+    <string name="new_year_off_restore">找回節日氣氛</string>
     <string name="settings_device">裝置</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">載入中…</string>
@@ -404,6 +410,8 @@
     <string name="error_network_no_internet">沒有網路連線。請檢查網路後再試一次。</string>
     <string name="error_network_timeout">連線逾時。請再試一次。</string>
     <string name="auth_session_expired">工作階段已過期，請重新登入。</string>
+    <string name="client_outdated_title">需要更新</string>
+    <string name="client_outdated_message">伺服器已不再支援此版本的 DataGate。請更新應用程式。</string>
     <string name="error_network_interrupted">網路連線中斷。請再試一次。</string>
     <string name="error_network_tls">無法建立安全連線。請檢查網路或 VPN 設定後再試一次。</string>
     <string name="home_quick_actions_title">說明與語言</string>
@@ -552,4 +560,15 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">要分享您的應用程式清單嗎？</string>
+    <string name="installed_apps_consent_message">為了建議哪些應用程式應排除在 VPN 之外，DataGate 可以在每次啟動時於背景將本裝置上已安裝應用程式的名稱與套件 ID 傳送至 DataGate 伺服器。清單會與您的帳戶連結。您可以在「設定」中關閉此功能。</string>
+    <string name="installed_apps_consent_allow">允許</string>
+    <string name="installed_apps_consent_decline">不用了</string>
+    <string name="installed_apps_share_switch">傳送已安裝應用程式清單</string>
+    <string name="recommended_bypass_switch">建議排除項目</string>
+    <string name="recommended_bypass_summary">在 VPN 下運作不佳的應用程式會自動加入排除清單，並直接連線。</string>
+    <string name="announcements_title">通知</string>
+    <string name="announcements_empty">目前沒有通知。</string>
+    <string name="announcements_load_failed">無法載入通知。</string>
+    <string name="announcements_retry">重試</string>
 </resources>

@@ -1,5 +1,13 @@
 package com.imkolganov.datagate.ui.screens.login
 
+import com.imkolganov.datagate.ui.theme.newYearHat
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.LockReset
+import androidx.compose.material.icons.outlined.HelpOutline
+import androidx.compose.material.icons.automirrored.outlined.Send
+import com.imkolganov.datagate.ui.theme.NewYearSnow
+import com.imkolganov.datagate.ui.theme.LocalNewYearTheme
+import com.imkolganov.datagate.ui.theme.NewYearBaubles
 import android.app.Activity
 import com.imkolganov.datagate.ui.components.BrandLogo
 import androidx.compose.foundation.layout.Arrangement
@@ -160,17 +168,25 @@ internal fun AuthTextField(
 }
 
 @Composable
+private fun ButtonIcon(icon: ImageVector) {
+    Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(18.dp))
+    Spacer(modifier = Modifier.width(6.dp))
+}
+
+@Composable
 internal fun AuthActionButton(
     text: String,
     isLoading: Boolean,
     enabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier.fillMaxWidth(),
+    icon: ImageVector? = null,
 ) {
     Button(
         onClick = onClick,
         enabled = enabled && !isLoading,
         modifier = modifier
+            .newYearHat()
             .height(52.dp)
             .tvFocusBorder(shape = AppCards.shape),
         shape = AppCards.shape
@@ -182,6 +198,7 @@ internal fun AuthActionButton(
                 color = MaterialTheme.colorScheme.onPrimary
             )
         } else {
+            icon?.let { ButtonIcon(it) }
             Text(text)
         }
     }
@@ -205,12 +222,14 @@ private fun LoginModeSwitch(
         ) {
             LoginModeButton(
                 text = stringResource(R.string.auth_tab_google),
+                icon = Icons.Outlined.AccountCircle,
                 selected = selected == AuthLoginTab.Google,
                 enabled = enabled,
                 onClick = { onSelect(AuthLoginTab.Google) }
             )
             LoginModeButton(
                 text = stringResource(R.string.auth_tab_email),
+                icon = Icons.Outlined.MailOutline,
                 selected = selected == AuthLoginTab.Email,
                 enabled = enabled,
                 onClick = { onSelect(AuthLoginTab.Email) }
@@ -222,6 +241,7 @@ private fun LoginModeSwitch(
 @Composable
 private fun RowScope.LoginModeButton(
     text: String,
+    icon: ImageVector,
     selected: Boolean,
     enabled: Boolean,
     onClick: () -> Unit
@@ -238,6 +258,7 @@ private fun RowScope.LoginModeButton(
             shape = shape,
             elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
         ) {
+            ButtonIcon(icon)
             Text(
                 text = text,
                 textAlign = TextAlign.Center
@@ -253,6 +274,7 @@ private fun RowScope.LoginModeButton(
                 .tvFocusBorder(shape = shape),
             shape = shape
         ) {
+            ButtonIcon(icon)
             Text(
                 text = text,
                 textAlign = TextAlign.Center
@@ -280,12 +302,14 @@ private fun EmailPaneSwitch(
         ) {
             LoginModeButton(
                 text = stringResource(R.string.auth_email_sign_in),
+                icon = Icons.AutoMirrored.Outlined.Login,
                 selected = selected == EmailAuthPane.SignIn,
                 enabled = enabled,
                 onClick = onSignIn
             )
             LoginModeButton(
                 text = stringResource(R.string.auth_email_register),
+                icon = Icons.Outlined.PersonAdd,
                 selected = selected == EmailAuthPane.Register,
                 enabled = enabled,
                 onClick = onRegister
@@ -469,6 +493,7 @@ fun LoginScreenContent(
             color = MaterialTheme.colorScheme.background
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
+                NewYearSnow(Modifier.matchParentSize())
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -492,9 +517,14 @@ fun LoginScreenContent(
                     ),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    LoginTopActions(
-                        onReportIssue = { showReportDialog = true }
-                    )
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        if (LocalNewYearTheme.current) {
+                            NewYearBaubles(Modifier.align(Alignment.TopStart).padding(start = 8.dp))
+                        }
+                        LoginTopActions(
+                            onReportIssue = { showReportDialog = true }
+                        )
+                    }
 
                     Card(
                         modifier = Modifier
@@ -532,6 +562,7 @@ fun LoginScreenContent(
                                 AuthLoginTab.Google -> {
                                     AuthActionButton(
                                         text = stringResource(R.string.login_sign_in_google),
+                                        icon = Icons.Outlined.AccountCircle,
                                         isLoading = isLoading,
                                         enabled = true,
                                         onClick = onGoogleSignIn
@@ -582,17 +613,20 @@ fun LoginScreenContent(
                                                     onClick = onGoForgotPassword,
                                                     enabled = !isLoading
                                                 ) {
+                                                    ButtonIcon(Icons.Outlined.HelpOutline)
                                                     Text(stringResource(R.string.auth_forgot_password_link))
                                                 }
                                                 TextButton(
                                                     onClick = onGoResetPassword,
                                                     enabled = !isLoading
                                                 ) {
+                                                    ButtonIcon(Icons.Outlined.Key)
                                                     Text(stringResource(R.string.auth_have_reset_code))
                                                 }
                                             }
                                             AuthActionButton(
                                                 text = stringResource(R.string.auth_sign_in),
+                                                icon = Icons.AutoMirrored.Outlined.Login,
                                                 isLoading = isLoading,
                                                 enabled = true,
                                                 onClick = {
@@ -650,6 +684,7 @@ fun LoginScreenContent(
                                             )
                                             AuthActionButton(
                                                 text = stringResource(R.string.auth_create_account),
+                                                icon = Icons.Outlined.PersonAdd,
                                                 isLoading = isLoading,
                                                 enabled = true,
                                                 onClick = {
@@ -685,6 +720,7 @@ fun LoginScreenContent(
                                             )
                                             AuthActionButton(
                                                 text = stringResource(R.string.auth_confirm_email_action),
+                                                icon = Icons.Outlined.VerifiedUser,
                                                 isLoading = isLoading,
                                                 enabled = true,
                                                 onClick = { onConfirmEmail(confirmEmail, confirmCode) }
@@ -695,6 +731,7 @@ fun LoginScreenContent(
                                                 modifier = Modifier.fillMaxWidth(),
                                                 shape = RoundedCornerShape(14.dp)
                                             ) {
+                                                ButtonIcon(Icons.Outlined.Refresh)
                                                 Text(stringResource(R.string.auth_resend_code))
                                             }
                                             TextButton(
@@ -704,6 +741,7 @@ fun LoginScreenContent(
                                                 },
                                                 enabled = !isLoading
                                             ) {
+                                                ButtonIcon(Icons.AutoMirrored.Outlined.Login)
                                                 Text(stringResource(R.string.auth_skip_to_sign_in))
                                             }
                                         }
@@ -733,6 +771,7 @@ fun LoginScreenContent(
                                             )
                                             AuthActionButton(
                                                 text = stringResource(R.string.auth_forgot_password_submit),
+                                                icon = Icons.AutoMirrored.Outlined.Send,
                                                 isLoading = isLoading,
                                                 enabled = true,
                                                 onClick = { onRequestPasswordReset(forgotLoginOrEmail) }
@@ -792,6 +831,7 @@ fun LoginScreenContent(
                                             )
                                             AuthActionButton(
                                                 text = stringResource(R.string.auth_reset_password_submit),
+                                                icon = Icons.Outlined.LockReset,
                                                 isLoading = isLoading,
                                                 enabled = true,
                                                 onClick = {

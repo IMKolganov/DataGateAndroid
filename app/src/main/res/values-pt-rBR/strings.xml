@@ -91,6 +91,12 @@
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Escuro</string>
     <string name="theme_system">Sistema</string>
+    <string name="theme_new_year">Tema de Ano Novo</string>
+    <string name="theme_new_year_subtitle">Ativado automaticamente em dezembro, janeiro e fevereiro</string>
+    <string name="new_year_off_title">Sem clima de festa?</string>
+    <string name="new_year_off_text">Nada de neve nem bolas.</string>
+    <string name="new_year_off_keep">Deixar desligado</string>
+    <string name="new_year_off_restore">Trazer a festa de volta</string>
     <string name="settings_device">Dispositivo</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">Carregando…</string>
@@ -404,6 +410,8 @@ Você pode abrir a página da versão ou baixar o APK.</string>
     <string name="error_network_no_internet">Sem conexão com a internet. Verifique sua rede e tente novamente.</string>
     <string name="error_network_timeout">A conexão expirou. Tente novamente.</string>
     <string name="auth_session_expired">Sua sessão expirou. Entre novamente.</string>
+    <string name="client_outdated_title">Atualização necessária</string>
+    <string name="client_outdated_message">Esta versão do DataGate não é mais compatível com o servidor. Atualize o app.</string>
     <string name="error_network_interrupted">A conexão de rede foi interrompida. Tente novamente.</string>
     <string name="error_network_tls">Não foi possível estabelecer uma conexão segura. Verifique sua rede ou as configurações de VPN e tente novamente.</string>
     <string name="home_quick_actions_title">Ajuda e idioma</string>
@@ -552,4 +560,15 @@ Você pode abrir a página da versão ou baixar o APK.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Compartilhar sua lista de apps?</string>
+    <string name="installed_apps_consent_message">Para recomendar quais apps excluir da VPN, o DataGate pode enviar ao servidor do DataGate, em segundo plano sempre que o app é iniciado, os nomes e IDs de pacote dos apps instalados neste dispositivo. A lista fica vinculada à sua conta. Você pode desativar isso nas Configurações.</string>
+    <string name="installed_apps_consent_allow">Permitir</string>
+    <string name="installed_apps_consent_decline">Agora não</string>
+    <string name="installed_apps_share_switch">Enviar a lista de apps instalados</string>
+    <string name="recommended_bypass_switch">Exclusões recomendadas</string>
+    <string name="recommended_bypass_summary">Os apps que funcionam mal com VPN são adicionados automaticamente às exclusões e se conectam diretamente.</string>
+    <string name="announcements_title">Notificações</string>
+    <string name="announcements_empty">Ainda não há notificações.</string>
+    <string name="announcements_load_failed">Não foi possível carregar as notificações.</string>
+    <string name="announcements_retry">Tentar novamente</string>
 </resources>

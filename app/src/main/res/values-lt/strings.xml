@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Naujųjų metų tema</string>
+    <string name="theme_new_year_subtitle">Automatiškai įsijungia gruodį, sausį ir vasarį</string>
+    <string name="new_year_off_title">Ne šventinė nuotaika?</string>
+    <string name="new_year_off_text">Nei sniego, nei žaisliukų.</string>
+    <string name="new_year_off_keep">Palikti išjungtą</string>
+    <string name="new_year_off_restore">Grąžinti šventę</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>
@@ -422,6 +428,8 @@ Galite atidaryti leidimo puslapį arba atsisiųsti APK.</string>
     <string name="error_network_no_internet">Nėra interneto ryšio. Patikrinkite tinklą ir bandykite dar kartą.</string>
     <string name="error_network_timeout">Baigėsi ryšio laukimo laikas. Bandykite dar kartą.</string>
     <string name="auth_session_expired">Sesija baigėsi. Prisijunkite iš naujo.</string>
+    <string name="client_outdated_title">Reikia atnaujinti</string>
+    <string name="client_outdated_message">Serveris nebepalaiko šios DataGate versijos. Atnaujinkite programėlę.</string>
     <string name="error_network_interrupted">Tinklo ryšys buvo nutrauktas. Bandykite dar kartą.</string>
     <string name="error_network_tls">Nepavyko sukurti saugaus ryšio. Patikrinkite tinklą arba VPN nustatymus ir bandykite dar kartą.</string>
     <string name="home_quick_actions_title">Žinynas ir kalba</string>
@@ -570,4 +578,15 @@ Galite atidaryti leidimo puslapį arba atsisiųsti APK.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Bendrinti programų sąrašą?</string>
+    <string name="installed_apps_consent_message">Kad galėtų rekomenduoti, kurias programas neįtraukti į VPN, „DataGate“ gali fone kiekvieną kartą paleidžiant programą siųsti į „DataGate“ serverį šiame įrenginyje įdiegtų programų pavadinimus ir paketų ID. Sąrašas susiejamas su jūsų paskyra. Tai galite išjungti nustatymuose.</string>
+    <string name="installed_apps_consent_allow">Leisti</string>
+    <string name="installed_apps_consent_decline">Ne, ačiū</string>
+    <string name="installed_apps_share_switch">Siųsti įdiegtų programų sąrašą</string>
+    <string name="recommended_bypass_switch">Rekomenduojamos išimtys</string>
+    <string name="recommended_bypass_summary">Programos, kurios prastai veikia per VPN, automatiškai įtraukiamos į išimtis ir jungiasi tiesiogiai.</string>
+    <string name="announcements_title">Pranešimai</string>
+    <string name="announcements_empty">Pranešimų dar nėra.</string>
+    <string name="announcements_load_failed">Nepavyko įkelti pranešimų.</string>
+    <string name="announcements_retry">Bandyti dar kartą</string>
 </resources>

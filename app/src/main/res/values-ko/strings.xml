@@ -91,6 +91,12 @@
     <string name="theme_light">밝게</string>
     <string name="theme_dark">어둡게</string>
     <string name="theme_system">시스템</string>
+    <string name="theme_new_year">새해 테마</string>
+    <string name="theme_new_year_subtitle">12월, 1월, 2월에 자동으로 켜집니다</string>
+    <string name="new_year_off_title">축제 기분이 아닌가요?</string>
+    <string name="new_year_off_text">눈도 장식 방울도 없어요.</string>
+    <string name="new_year_off_keep">끈 상태 유지</string>
+    <string name="new_year_off_restore">축제 되돌리기</string>
     <string name="settings_device">기기</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">로딩 중…</string>
@@ -404,6 +410,8 @@
     <string name="error_network_no_internet">인터넷에 연결되어 있지 않습니다. 네트워크를 확인한 후 다시 시도하세요.</string>
     <string name="error_network_timeout">연결 시간이 초과되었습니다. 다시 시도하세요.</string>
     <string name="auth_session_expired">세션이 만료되었습니다. 다시 로그인하세요.</string>
+    <string name="client_outdated_title">업데이트 필요</string>
+    <string name="client_outdated_message">이 버전의 DataGate는 더 이상 서버에서 지원되지 않습니다. 앱을 업데이트하세요.</string>
     <string name="error_network_interrupted">네트워크 연결이 끊어졌습니다. 다시 시도하세요.</string>
     <string name="error_network_tls">보안 연결을 설정할 수 없습니다. 네트워크 또는 VPN 설정을 확인한 후 다시 시도하세요.</string>
     <string name="home_quick_actions_title">도움말 및 언어</string>
@@ -552,4 +560,15 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">앱 목록을 공유할까요?</string>
+    <string name="installed_apps_consent_message">VPN에서 제외할 앱을 추천하기 위해 DataGate는 앱이 시작될 때마다 이 기기에 설치된 앱의 이름과 패키지 ID를 백그라운드에서 DataGate 서버로 보낼 수 있습니다. 목록은 계정에 연결됩니다. 설정에서 끌 수 있습니다.</string>
+    <string name="installed_apps_consent_allow">허용</string>
+    <string name="installed_apps_consent_decline">사양할게요</string>
+    <string name="installed_apps_share_switch">설치된 앱 목록 보내기</string>
+    <string name="recommended_bypass_switch">추천 예외</string>
+    <string name="recommended_bypass_summary">VPN에서 잘 작동하지 않는 앱은 자동으로 예외에 추가되어 직접 연결됩니다.</string>
+    <string name="announcements_title">알림</string>
+    <string name="announcements_empty">아직 알림이 없습니다.</string>
+    <string name="announcements_load_failed">알림을 불러오지 못했습니다.</string>
+    <string name="announcements_retry">다시 시도</string>
 </resources>

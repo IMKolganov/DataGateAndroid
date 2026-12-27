@@ -91,6 +91,12 @@
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
     <string name="theme_system">النظام</string>
+    <string name="theme_new_year">سمة رأس السنة</string>
+    <string name="theme_new_year_subtitle">تُفعَّل تلقائيًا في ديسمبر ويناير وفبراير</string>
+    <string name="new_year_off_title">لا مزاج للاحتفال؟</string>
+    <string name="new_year_off_text">لا ثلج ولا كرات زينة.</string>
+    <string name="new_year_off_keep">اتركها متوقفة</string>
+    <string name="new_year_off_restore">أعِد أجواء العيد</string>
     <string name="settings_device">الجهاز</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">جارٍ التحميل…</string>
@@ -409,6 +415,8 @@
     <string name="error_network_no_internet">لا يوجد اتصال بالإنترنت. تحقق من الشبكة وحاول مرة أخرى.</string>
     <string name="error_network_timeout">انتهت مهلة الاتصال. حاول مرة أخرى.</string>
     <string name="auth_session_expired">انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.</string>
+    <string name="client_outdated_title">التحديث مطلوب</string>
+    <string name="client_outdated_message">لم يعد الخادم يدعم هذا الإصدار من DataGate. يرجى تحديث التطبيق.</string>
     <string name="error_network_interrupted">انقطع الاتصال بالشبكة. حاول مرة أخرى.</string>
     <string name="error_network_tls">تعذر إنشاء اتصال آمن. تحقق من إعدادات الشبكة أو VPN وحاول مرة أخرى.</string>
     <string name="vpn_ip_list_requires_android_13">يتطلب تجاوز قائمة IP نظام Android 13 أو إصدارًا أحدث. قم بتعطيل توجيه قائمة IP أو قم بتحديث Android للاتصال بهذا الوضع.</string>
@@ -551,4 +559,15 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">هل تريد مشاركة قائمة تطبيقاتك؟</string>
+    <string name="installed_apps_consent_message">لاقتراح التطبيقات التي ينبغي استثناؤها من VPN، يمكن لتطبيق DataGate أن يرسل إلى خادم DataGate، في الخلفية عند كل تشغيل، أسماء التطبيقات المثبّتة على هذا الجهاز ومعرّفات حزمها. ترتبط القائمة بحسابك. يمكنك إيقاف ذلك من الإعدادات.</string>
+    <string name="installed_apps_consent_allow">سماح</string>
+    <string name="installed_apps_consent_decline">لا، شكرًا</string>
+    <string name="installed_apps_share_switch">إرسال قائمة التطبيقات المثبّتة</string>
+    <string name="recommended_bypass_switch">الاستثناءات الموصى بها</string>
+    <string name="recommended_bypass_summary">تُضاف التطبيقات التي لا تعمل جيدًا عبر VPN إلى الاستثناءات تلقائيًا وتتصل مباشرةً.</string>
+    <string name="announcements_title">الإشعارات</string>
+    <string name="announcements_empty">لا توجد إشعارات بعد.</string>
+    <string name="announcements_load_failed">تعذّر تحميل الإشعارات.</string>
+    <string name="announcements_retry">إعادة المحاولة</string>
 </resources>

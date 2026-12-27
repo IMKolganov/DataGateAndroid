@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Temang Bagong Taon</string>
+    <string name="theme_new_year_subtitle">Awtomatikong bumubukas tuwing Disyembre, Enero at Pebrero</string>
+    <string name="new_year_off_title">Walang gana magdiwang?</string>
+    <string name="new_year_off_text">Walang niyebe, walang palamuti.</string>
+    <string name="new_year_off_keep">Hayaang naka-off</string>
+    <string name="new_year_off_restore">Ibalik ang saya</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>
@@ -422,6 +428,8 @@ Maaari mong buksan ang release page o i-download ang APK.</string>
     <string name="error_network_no_internet">Walang koneksyon sa internet. Suriin ang iyong network at subukan ulit.</string>
     <string name="error_network_timeout">Nag-timeout ang koneksyon. Subukan ulit.</string>
     <string name="auth_session_expired">Nag-expire na ang iyong session. Mag-sign in muli.</string>
+    <string name="client_outdated_title">Kailangang mag-update</string>
+    <string name="client_outdated_message">Hindi na sinusuportahan ng server ang bersyong ito ng DataGate. Paki-update ang app.</string>
     <string name="error_network_interrupted">Naputol ang koneksyon sa network. Subukan ulit.</string>
     <string name="error_network_tls">Hindi maiestablish ang secure na koneksyon. Suriin ang network o VPN settings at subukan ulit.</string>
     <string name="home_quick_actions_title">Tulong at wika</string>
@@ -570,4 +578,15 @@ Maaari mong buksan ang release page o i-download ang APK.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Ibahagi ang listahan ng iyong app?</string>
+    <string name="installed_apps_consent_message">Para magrekomenda kung aling mga app ang hindi dadaan sa VPN, maaaring ipadala ng DataGate sa server ng DataGate, sa background tuwing magsisimula ang app, ang mga pangalan at package ID ng mga app na naka-install sa device na ito. Naka-link ang listahan sa iyong account. Maaari mo itong i-off sa Mga Setting.</string>
+    <string name="installed_apps_consent_allow">Payagan</string>
+    <string name="installed_apps_consent_decline">Huwag na</string>
+    <string name="installed_apps_share_switch">Ipadala ang listahan ng naka-install na app</string>
+    <string name="recommended_bypass_switch">Mga inirerekomendang pagbubukod</string>
+    <string name="recommended_bypass_summary">Ang mga app na hindi gumagana nang maayos sa VPN ay awtomatikong idinadagdag sa mga pagbubukod at direktang kumokonekta.</string>
+    <string name="announcements_title">Mga notification</string>
+    <string name="announcements_empty">Wala pang notification.</string>
+    <string name="announcements_load_failed">Hindi ma-load ang mga notification.</string>
+    <string name="announcements_retry">Subukang muli</string>
 </resources>

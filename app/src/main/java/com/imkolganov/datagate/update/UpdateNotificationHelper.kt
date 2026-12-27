@@ -9,7 +9,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.imkolganov.datagate.MainActivity
+import com.imkolganov.datagate.DataGateActivity
 import com.imkolganov.datagate.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -56,7 +56,7 @@ object UpdateNotificationHelper {
         withContext(Dispatchers.Main) {
             ensureChannel(context)
             val appCtx = context.applicationContext
-            val open = Intent(appCtx, MainActivity::class.java).apply {
+            val open = Intent(appCtx, DataGateActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
                 putExtra(EXTRA_OPEN_UPDATE_FROM_NOTIF, true)
             }

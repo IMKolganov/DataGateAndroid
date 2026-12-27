@@ -8,9 +8,10 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalContext
 
-private val LightColorScheme = lightColorScheme(
+internal val LightColorScheme = lightColorScheme(
     primary = AppLightColors.primary,
     onPrimary = AppLightColors.onPrimary,
     primaryContainer = AppLightColors.primaryContainer,
@@ -60,7 +61,7 @@ private val LightColorScheme = lightColorScheme(
     onTertiaryFixedVariant = AppLightColors.onTertiaryFixedVariant
 )
 
-private val DarkColorScheme = darkColorScheme(
+internal val DarkColorScheme = darkColorScheme(
     primary = AppDarkColors.primary,
     onPrimary = AppDarkColors.onPrimary,
     primaryContainer = AppDarkColors.primaryContainer,
@@ -118,9 +119,13 @@ fun DataGateAndroidTheme(
      * Set true to use the system wallpaper palette on Android 12+ (more variation, less predictable).
      */
     dynamicColor: Boolean = false,
+    /** Seasonal holiday palette; takes precedence over [dynamicColor]. */
+    newYear: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
+        newYear -> if (darkTheme) NewYearDarkColorScheme else NewYearLightColorScheme
+
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
             if (darkTheme) {
@@ -134,9 +139,11 @@ fun DataGateAndroidTheme(
         else -> LightColorScheme
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+    CompositionLocalProvider(LocalNewYearTheme provides newYear) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content
+        )
+    }
 }

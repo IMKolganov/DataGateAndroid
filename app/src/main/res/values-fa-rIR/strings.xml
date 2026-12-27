@@ -91,6 +91,12 @@
     <string name="theme_light">روشن</string>
     <string name="theme_dark">تیره</string>
     <string name="theme_system">سیستم</string>
+    <string name="theme_new_year">پوستهٔ سال نو</string>
+    <string name="theme_new_year_subtitle">در دسامبر، ژانویه و فوریه خودکار فعال می‌شود</string>
+    <string name="new_year_off_title">حال‌وهوای جشن ندارید؟</string>
+    <string name="new_year_off_text">نه برف، نه گوی تزیینی.</string>
+    <string name="new_year_off_keep">خاموش بماند</string>
+    <string name="new_year_off_restore">جشن را برگردان</string>
     <string name="settings_device">دستگاه</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">در حال بارگذاری…</string>
@@ -404,6 +410,8 @@
     <string name="error_network_no_internet">اتصال اینترنت وجود ندارد. شبکه را بررسی کنید و دوباره تلاش کنید.</string>
     <string name="error_network_timeout">زمان اتصال به پایان رسید. دوباره تلاش کنید.</string>
     <string name="auth_session_expired">نشست شما منقضی شده است. لطفاً دوباره وارد شوید.</string>
+    <string name="client_outdated_title">به‌روزرسانی لازم است</string>
+    <string name="client_outdated_message">این نسخه از DataGate دیگر توسط سرور پشتیبانی نمی‌شود. لطفاً برنامه را به‌روزرسانی کنید.</string>
     <string name="error_network_interrupted">اتصال شبکه قطع شد. دوباره تلاش کنید.</string>
     <string name="error_network_tls">برقراری اتصال امن ممکن نشد. شبکه یا تنظیمات VPN را بررسی کنید و دوباره تلاش کنید.</string>
     <string name="home_quick_actions_title">راهنما و زبان</string>
@@ -552,4 +560,15 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">فهرست برنامه‌ها به اشتراک گذاشته شود؟</string>
+    <string name="installed_apps_consent_message">برای پیشنهاد برنامه‌هایی که بهتر است از VPN مستثنا شوند، DataGate می‌تواند هر بار که برنامه اجرا می‌شود، نام و شناسهٔ بستهٔ برنامه‌های نصب‌شده روی این دستگاه را در پس‌زمینه به سرور DataGate بفرستد. این فهرست به حساب شما متصل می‌شود. می‌توانید آن را در تنظیمات خاموش کنید.</string>
+    <string name="installed_apps_consent_allow">اجازه می‌دهم</string>
+    <string name="installed_apps_consent_decline">نه، ممنون</string>
+    <string name="installed_apps_share_switch">ارسال فهرست برنامه‌های نصب‌شده</string>
+    <string name="recommended_bypass_switch">استثناهای پیشنهادی</string>
+    <string name="recommended_bypass_summary">برنامه‌هایی که با VPN خوب کار نمی‌کنند خودکار به استثناها اضافه می‌شوند و مستقیم وصل می‌شوند.</string>
+    <string name="announcements_title">اعلان‌ها</string>
+    <string name="announcements_empty">هنوز اعلانی نیست.</string>
+    <string name="announcements_load_failed">بارگیری اعلان‌ها ممکن نشد.</string>
+    <string name="announcements_retry">تلاش دوباره</string>
 </resources>

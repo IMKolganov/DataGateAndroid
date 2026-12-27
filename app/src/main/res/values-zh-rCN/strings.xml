@@ -91,6 +91,12 @@
     <string name="theme_light">浅色</string>
     <string name="theme_dark">深色</string>
     <string name="theme_system">系统</string>
+    <string name="theme_new_year">新年主题</string>
+    <string name="theme_new_year_subtitle">在 12 月、1 月和 2 月自动开启</string>
+    <string name="new_year_off_title">没心情过节？</string>
+    <string name="new_year_off_text">没有雪花，也没有彩球。</string>
+    <string name="new_year_off_keep">保持关闭</string>
+    <string name="new_year_off_restore">找回节日气氛</string>
     <string name="settings_device">设备</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">加载中…</string>
@@ -404,6 +410,8 @@
     <string name="error_network_no_internet">没有网络连接。请检查网络后重试。</string>
     <string name="error_network_timeout">连接超时。请重试。</string>
     <string name="auth_session_expired">会话已过期，请重新登录。</string>
+    <string name="client_outdated_title">需要更新</string>
+    <string name="client_outdated_message">服务器已不再支持此版本的 DataGate。请更新应用。</string>
     <string name="error_network_interrupted">网络连接中断。请重试。</string>
     <string name="error_network_tls">无法建立安全连接。请检查网络或 VPN 设置后重试。</string>
     <string name="home_quick_actions_title">帮助与语言</string>
@@ -552,4 +560,15 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">要分享您的应用列表吗？</string>
+    <string name="installed_apps_consent_message">为了推荐应从 VPN 中排除哪些应用，DataGate 可以在每次启动时于后台将本设备上已安装应用的名称和软件包 ID 发送到 DataGate 服务器。该列表会关联到您的账号。您可以在“设置”中关闭此功能。</string>
+    <string name="installed_apps_consent_allow">允许</string>
+    <string name="installed_apps_consent_decline">不用了</string>
+    <string name="installed_apps_share_switch">发送已安装应用列表</string>
+    <string name="recommended_bypass_switch">推荐排除项</string>
+    <string name="recommended_bypass_summary">在 VPN 下运行不佳的应用会自动加入排除列表，并直接连接。</string>
+    <string name="announcements_title">通知</string>
+    <string name="announcements_empty">暂无通知。</string>
+    <string name="announcements_load_failed">无法加载通知。</string>
+    <string name="announcements_retry">重试</string>
 </resources>

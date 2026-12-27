@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Novoroční motiv</string>
+    <string name="theme_new_year_subtitle">Zapíná se automaticky v prosinci, lednu a únoru</string>
+    <string name="new_year_off_title">Bez svátků?</string>
+    <string name="new_year_off_text">Žádný sníh, žádné baňky.</string>
+    <string name="new_year_off_keep">Nechat vypnuté</string>
+    <string name="new_year_off_restore">Vrátit svátky</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>
@@ -422,6 +428,8 @@ Můžete otevřít stránku vydání nebo stáhnout APK. Pomocí volby níže po
     <string name="error_network_no_internet">Není k dispozici internetové připojení. Zkontrolujte síť a zkuste to znovu.</string>
     <string name="error_network_timeout">Vypršel časový limit připojení. Zkuste to znovu.</string>
     <string name="auth_session_expired">Platnost relace vypršela. Přihlaste se znovu.</string>
+    <string name="client_outdated_title">Vyžadována aktualizace</string>
+    <string name="client_outdated_message">Tato verze DataGate už není serverem podporována. Aktualizujte prosím aplikaci.</string>
     <string name="error_network_interrupted">Síťové připojení bylo přerušeno. Zkuste to znovu.</string>
     <string name="error_network_tls">Nepodařilo se navázat zabezpečené připojení. Zkontrolujte síť nebo nastavení VPN a zkuste to znovu.</string>
     <string name="home_quick_actions_title">Nápověda a jazyk</string>
@@ -569,4 +577,15 @@ Můžete otevřít stránku vydání nebo stáhnout APK. Pomocí volby níže po
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Sdílet seznam aplikací?</string>
+    <string name="installed_apps_consent_message">Aby mohl DataGate doporučit, které aplikace vyjmout z VPN, může na pozadí při každém spuštění odesílat na server DataGate názvy a ID balíčků aplikací nainstalovaných v tomto zařízení. Seznam je propojen s vaším účtem. Můžete to vypnout v nastavení.</string>
+    <string name="installed_apps_consent_allow">Povolit</string>
+    <string name="installed_apps_consent_decline">Ne, děkuji</string>
+    <string name="installed_apps_share_switch">Odesílat seznam aplikací</string>
+    <string name="recommended_bypass_switch">Doporučené výjimky</string>
+    <string name="recommended_bypass_summary">Aplikace, které přes VPN fungují špatně, se do výjimek přidávají automaticky a připojují se přímo.</string>
+    <string name="announcements_title">Oznámení</string>
+    <string name="announcements_empty">Zatím žádná oznámení.</string>
+    <string name="announcements_load_failed">Oznámení se nepodařilo načíst.</string>
+    <string name="announcements_retry">Zkusit znovu</string>
 </resources>

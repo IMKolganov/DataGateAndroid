@@ -101,6 +101,12 @@
     <string name="theme_light">Світла</string>
     <string name="theme_dark">Темна</string>
     <string name="theme_system">Системна</string>
+    <string name="theme_new_year">Новорічна тема</string>
+    <string name="theme_new_year_subtitle">Вмикається сама в грудні, січні та лютому</string>
+    <string name="new_year_off_title">Без свята?</string>
+    <string name="new_year_off_text">Ні снігу, ні куль.</string>
+    <string name="new_year_off_keep">Нехай так</string>
+    <string name="new_year_off_restore">Повернути свято</string>
 
     <string name="settings_device">Пристрій</string>
     <string name="settings_installation_id">InstallationId</string>
@@ -420,6 +426,8 @@
     <string name="error_network_no_internet">Немає підключення до інтернету. Перевірте мережу і спробуйте ще раз.</string>
     <string name="error_network_timeout">Час очікування з\'єднання минув. Спробуйте ще раз.</string>
     <string name="auth_session_expired">Сеанс завершився. Увійдіть знову.</string>
+    <string name="client_outdated_title">Потрібне оновлення</string>
+    <string name="client_outdated_message">Ця версія DataGate більше не підтримується сервером. Оновіть застосунок.</string>
     <string name="error_network_interrupted">Мережеве з\'єднання було перервано. Спробуйте ще раз.</string>
     <string name="error_network_tls">Не вдалося встановити безпечне з\'єднання. Перевірте мережу або налаштування VPN і спробуйте ще раз.</string>
     <string name="home_quick_actions_title">Довідка та мова</string>
@@ -567,4 +575,15 @@
     <string name="profiles_error_not_found">Профіль не знайдено</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Неможливо підключитися до профілю Xray «%1$s» у цій версії застосунку.</string>
+    <string name="installed_apps_consent_title">Передавати список застосунків?</string>
+    <string name="installed_apps_consent_message">Щоб підказувати, які застосунки виключити з VPN, DataGate може у фоні під час кожного запуску надсилати на сервер DataGate назви та ідентифікатори пакетів застосунків, установлених на цьому пристрої. Список прив’язаний до вашого облікового запису. Це можна вимкнути в налаштуваннях.</string>
+    <string name="installed_apps_consent_allow">Дозволити</string>
+    <string name="installed_apps_consent_decline">Не потрібно</string>
+    <string name="installed_apps_share_switch">Надсилати список застосунків</string>
+    <string name="recommended_bypass_switch">Рекомендовані винятки</string>
+    <string name="recommended_bypass_summary">Застосунки, які погано працюють через VPN, додаються до винятків автоматично й підключаються напряму.</string>
+    <string name="announcements_title">Сповіщення</string>
+    <string name="announcements_empty">Сповіщень поки немає.</string>
+    <string name="announcements_load_failed">Не вдалося завантажити сповіщення.</string>
+    <string name="announcements_retry">Повторити</string>
 </resources>

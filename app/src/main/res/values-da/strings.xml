@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Nytårstema</string>
+    <string name="theme_new_year_subtitle">Slås automatisk til i december, januar og februar</string>
+    <string name="new_year_off_title">Ingen julestemning?</string>
+    <string name="new_year_off_text">Ingen sne, ingen kugler.</string>
+    <string name="new_year_off_keep">Lad det være slået fra</string>
+    <string name="new_year_off_restore">Få festen tilbage</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>
@@ -422,6 +428,8 @@ Du kan åbne udgivelsessiden eller downloade APK’en. Brug indstillingen nedenf
     <string name="error_network_no_internet">Ingen internetforbindelse. Kontrollér dit netværk, og forsøg igen.</string>
     <string name="error_network_timeout">Forbindelsen fik timeout. Forsøg igen.</string>
     <string name="auth_session_expired">Din session er udløbet. Log ind igen.</string>
+    <string name="client_outdated_title">Opdatering påkrævet</string>
+    <string name="client_outdated_message">Denne version af DataGate understøttes ikke længere af serveren. Opdater venligst appen.</string>
     <string name="error_network_interrupted">Netværksforbindelsen blev afbrudt. Forsøg igen.</string>
     <string name="error_network_tls">Der kunne ikke etableres en sikker forbindelse. Kontrollér dit netværk eller VPN-indstillinger, og forsøg igen.</string>
     <string name="home_quick_actions_title">Hjælp og sprog</string>
@@ -570,4 +578,15 @@ Du kan åbne udgivelsessiden eller downloade APK’en. Brug indstillingen nedenf
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Vil du dele din appliste?</string>
+    <string name="installed_apps_consent_message">For at kunne anbefale, hvilke apps der skal udelades fra VPN, kan DataGate sende navne og pakke-id\'er på de apps, der er installeret på denne enhed, til DataGate-serveren i baggrunden, hver gang appen starter. Listen knyttes til din konto. Du kan slå det fra i indstillingerne.</string>
+    <string name="installed_apps_consent_allow">Tillad</string>
+    <string name="installed_apps_consent_decline">Nej tak</string>
+    <string name="installed_apps_share_switch">Send listen over installerede apps</string>
+    <string name="recommended_bypass_switch">Anbefalede undtagelser</string>
+    <string name="recommended_bypass_summary">Apps, der fungerer dårligt via VPN, føjes automatisk til undtagelserne og opretter forbindelse direkte.</string>
+    <string name="announcements_title">Meddelelser</string>
+    <string name="announcements_empty">Ingen meddelelser endnu.</string>
+    <string name="announcements_load_failed">Meddelelserne kunne ikke indlæses.</string>
+    <string name="announcements_retry">Prøv igen</string>
 </resources>

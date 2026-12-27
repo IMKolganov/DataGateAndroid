@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Téama na hAthbhliana</string>
+    <string name="theme_new_year_subtitle">Cuirtear ar siúl go huathoibríoch é i mí na Nollag, Eanáir agus Feabhra</string>
+    <string name="new_year_off_title">Gan fonn ceiliúrtha?</string>
+    <string name="new_year_off_text">Gan sneachta, gan maisiúcháin.</string>
+    <string name="new_year_off_keep">Fág múchta é</string>
+    <string name="new_year_off_restore">Tabhair ar ais an fhéile</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>
@@ -422,6 +428,8 @@ Is féidir leat leathanach an eisiúna a oscailt nó an APK a íoslódáil.</str
     <string name="error_network_no_internet">Níl aon nasc idirlín ann. Seiceáil do líonra agus bain triail eile as.</string>
     <string name="error_network_timeout">Chuaigh an nasc thar am. Bain triail eile as.</string>
     <string name="auth_session_expired">Tá do sheisiún imithe in éag. Sínigh isteach arís.</string>
+    <string name="client_outdated_title">Nuashonrú ag teastáil</string>
+    <string name="client_outdated_message">Ní thacaíonn an freastalaí leis an leagan seo de DataGate a thuilleadh. Nuashonraigh an aip le do thoil.</string>
     <string name="error_network_interrupted">Cuireadh isteach ar an nasc líonra. Bain triail eile as.</string>
     <string name="error_network_tls">Níorbh fhéidir nasc slán a bhunú. Seiceáil do líonra nó socruithe VPN agus bain triail eile as.</string>
     <string name="home_quick_actions_title">Cabhair &amp; teanga</string>
@@ -570,4 +578,15 @@ Is féidir leat leathanach an eisiúna a oscailt nó an APK a íoslódáil.</str
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">An roinnfidh tú liosta na n-aipeanna?</string>
+    <string name="installed_apps_consent_message">Chun a mholadh cé na haipeanna ar cheart iad a eisiamh ón VPN, is féidir le DataGate ainmneacha agus aitheantóirí pacáiste na n-aipeanna atá suiteáilte ar an ngléas seo a sheoladh chuig freastalaí DataGate, sa chúlra gach uair a thosaíonn an aip. Tá an liosta nasctha le do chuntas. Is féidir leat é seo a mhúchadh sna Socruithe.</string>
+    <string name="installed_apps_consent_allow">Ceadaigh</string>
+    <string name="installed_apps_consent_decline">Níor mhaith</string>
+    <string name="installed_apps_share_switch">Seol liosta na n-aipeanna suiteáilte</string>
+    <string name="recommended_bypass_switch">Eisiaimh mholta</string>
+    <string name="recommended_bypass_summary">Cuirtear aipeanna nach n-oibríonn go maith trí VPN leis na heisiaimh go huathoibríoch agus ceanglaíonn siad go díreach.</string>
+    <string name="announcements_title">Fógraí</string>
+    <string name="announcements_empty">Níl aon fhógra ann fós.</string>
+    <string name="announcements_load_failed">Níorbh fhéidir na fógraí a lódáil.</string>
+    <string name="announcements_retry">Bain triail eile as</string>
 </resources>

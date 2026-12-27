@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Uusaastateema</string>
+    <string name="theme_new_year_subtitle">Lülitub automaatselt sisse detsembris, jaanuaris ja veebruaris</string>
+    <string name="new_year_off_title">Pole pidutuju?</string>
+    <string name="new_year_off_text">Ei lund ega kuuseehteid.</string>
+    <string name="new_year_off_keep">Jäta välja</string>
+    <string name="new_year_off_restore">Too pidu tagasi</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>
@@ -422,6 +428,8 @@ Võite avada väljalaske lehe või laadida APK alla.</string>
     <string name="error_network_no_internet">Interneti-ühendus puudub. Kontrollige võrku ja proovige uuesti.</string>
     <string name="error_network_timeout">Ühenduse ajalõpp. Proovige uuesti.</string>
     <string name="auth_session_expired">Seanss on aegunud. Logi uuesti sisse.</string>
+    <string name="client_outdated_title">Vajalik on värskendus</string>
+    <string name="client_outdated_message">Server ei toeta enam seda DataGate\'i versiooni. Palun värskenda rakendust.</string>
     <string name="error_network_interrupted">Võrguühendus katkes. Proovige uuesti.</string>
     <string name="error_network_tls">Turvalist ühendust ei saanud luua. Kontrollige võrku või VPN-i seadeid ja proovige uuesti.</string>
     <string name="home_quick_actions_title">Abi ja keel</string>
@@ -570,4 +578,15 @@ Võite avada väljalaske lehe või laadida APK alla.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Kas jagada rakenduste loendit?</string>
+    <string name="installed_apps_consent_message">Et soovitada, millised rakendused VPN-ist välja jätta, saab DataGate iga käivitamise ajal taustal saata DataGate\'i serverisse sellesse seadmesse installitud rakenduste nimed ja paketi ID-d. Loend seotakse teie kontoga. Saate selle seadetes välja lülitada.</string>
+    <string name="installed_apps_consent_allow">Luba</string>
+    <string name="installed_apps_consent_decline">Ei, tänan</string>
+    <string name="installed_apps_share_switch">Saada installitud rakenduste loend</string>
+    <string name="recommended_bypass_switch">Soovitatud erandid</string>
+    <string name="recommended_bypass_summary">Rakendused, mis VPN-i kaudu halvasti töötavad, lisatakse automaatselt eranditesse ja loovad ühenduse otse.</string>
+    <string name="announcements_title">Teated</string>
+    <string name="announcements_empty">Teateid veel pole.</string>
+    <string name="announcements_load_failed">Teadete laadimine ebaõnnestus.</string>
+    <string name="announcements_retry">Proovi uuesti</string>
 </resources>

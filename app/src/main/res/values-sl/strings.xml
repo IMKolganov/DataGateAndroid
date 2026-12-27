@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Novoletna tema</string>
+    <string name="theme_new_year_subtitle">Samodejno se vklopi decembra, januarja in februarja</string>
+    <string name="new_year_off_title">Brez praznikov?</string>
+    <string name="new_year_off_text">Ne snega ne bučk.</string>
+    <string name="new_year_off_keep">Pusti izklopljeno</string>
+    <string name="new_year_off_restore">Vrni praznike</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>
@@ -422,6 +428,8 @@ Odprete lahko stran izdaje ali prenesete APK.</string>
     <string name="error_network_no_internet">Ni internetne povezave. Preverite omrežje in poskusite znova.</string>
     <string name="error_network_timeout">Povezava je potekla. Poskusite znova.</string>
     <string name="auth_session_expired">Seja je potekla. Znova se prijavite.</string>
+    <string name="client_outdated_title">Potrebna je posodobitev</string>
+    <string name="client_outdated_message">Strežnik ne podpira več te različice DataGate. Posodobite aplikacijo.</string>
     <string name="error_network_interrupted">Omrežna povezava je bila prekinjena. Poskusite znova.</string>
     <string name="error_network_tls">Varne povezave ni bilo mogoče vzpostaviti. Preverite omrežje ali nastavitve VPN in poskusite znova.</string>
     <string name="home_quick_actions_title">Pomoč in jezik</string>
@@ -570,4 +578,15 @@ Odprete lahko stran izdaje ali prenesete APK.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Želite deliti seznam aplikacij?</string>
+    <string name="installed_apps_consent_message">Da bi priporočil, katere aplikacije izključiti iz VPN, lahko DataGate v ozadju ob vsakem zagonu pošlje strežniku DataGate imena in ID-je paketov aplikacij, nameščenih v tej napravi. Seznam je povezan z vašim računom. To lahko izklopite v nastavitvah.</string>
+    <string name="installed_apps_consent_allow">Dovoli</string>
+    <string name="installed_apps_consent_decline">Ne, hvala</string>
+    <string name="installed_apps_share_switch">Pošiljanje seznama nameščenih aplikacij</string>
+    <string name="recommended_bypass_switch">Priporočene izjeme</string>
+    <string name="recommended_bypass_summary">Aplikacije, ki prek VPN delujejo slabo, se samodejno dodajo med izjeme in se povežejo neposredno.</string>
+    <string name="announcements_title">Obvestila</string>
+    <string name="announcements_empty">Obvestil še ni.</string>
+    <string name="announcements_load_failed">Obvestil ni bilo mogoče naložiti.</string>
+    <string name="announcements_retry">Poskusi znova</string>
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.DataGateAndroid.NewYearSplash">
+        <item name="android:windowSplashScreenBackground">@color/ic_launcher_new_year_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_new_year_foreground</item>
+    </style>
+
+</resources>

@@ -14,6 +14,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.imkolganov.datagate.BuildConfig
+import com.imkolganov.datagate.announcements.AnnouncementsCenter
+import com.imkolganov.datagate.apps.InstalledAppsSync
+import com.imkolganov.datagate.apps.RecommendedBypassStore
+import com.imkolganov.datagate.apps.RecommendedBypassSync
 import com.imkolganov.datagate.R
 import com.imkolganov.datagate.auth.AdminTotpGate
 import com.imkolganov.datagate.auth.AuthUiState
@@ -62,10 +66,15 @@ fun AppRoot(
     statsViewModel: StatsViewModel,
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    newYearThemeEnabled: Boolean = true,
+    onNewYearThemeEnabledChange: (Boolean) -> Unit = {},
     appLocale: AppLocale,
     onAppLocaleChange: (AppLocale) -> Unit,
     http: OkHttpClient,
     freeTierApi: FreeTierApi,
+    announcements: AnnouncementsCenter,
+    installedAppsSync: InstalledAppsSync,
+    recommendedBypassSync: RecommendedBypassSync,
     openUpdateFromNotificationPending: Boolean,
     onConsumedOpenUpdateFromNotification: () -> Unit,
 ) {
@@ -92,15 +101,25 @@ fun AppRoot(
             statsViewModel = statsViewModel,
             themeMode = themeMode,
             onThemeModeChange = onThemeModeChange,
+            newYearThemeEnabled = newYearThemeEnabled,
+            onNewYearThemeEnabledChange = onNewYearThemeEnabledChange,
             appLocale = appLocale,
             onAppLocaleChange = onAppLocaleChange,
             http = http,
             freeTierApi = freeTierApi,
+            announcements = announcements,
             openUpdateFromNotificationPending = openUpdateFromNotificationPending,
             onConsumedOpenUpdateFromNotification = onConsumedOpenUpdateFromNotification,
             authState = authState,
             appContext = appContext,
         )
+        InstalledAppsSharingHost(isLoggedIn = authState.isLoggedIn, sync = installedAppsSync)
+        val recommendationsRevision by RecommendedBypassStore.revision.collectAsState()
+        // Keyed on the revision so that flipping the settings switch applies or reverts at once.
+        LaunchedEffect(authState.isLoggedIn, recommendationsRevision) {
+            if (authState.isLoggedIn) recommendedBypassSync.sync()
+        }
+        ClientOutdatedDialog()
     }
 }
 
@@ -123,10 +142,13 @@ private fun AppRootContent(
     statsViewModel: StatsViewModel,
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    newYearThemeEnabled: Boolean = true,
+    onNewYearThemeEnabledChange: (Boolean) -> Unit = {},
     appLocale: AppLocale,
     onAppLocaleChange: (AppLocale) -> Unit,
     http: OkHttpClient,
     freeTierApi: FreeTierApi,
+    announcements: AnnouncementsCenter,
     openUpdateFromNotificationPending: Boolean,
     onConsumedOpenUpdateFromNotification: () -> Unit,
     authState: AuthUiState,
@@ -215,6 +237,7 @@ private fun AppRootContent(
                             clearServerSelection = {
                                 VpnServerSelectionStore.clear(appContext)
                                 accessViewModel.resetSessionLocalState()
+                                announcements.reset()
                             },
                         )
                     },
@@ -243,6 +266,7 @@ private fun AppRootContent(
                         clearServerSelection = {
                             VpnServerSelectionStore.clear(appContext)
                             accessViewModel.resetSessionLocalState()
+                            announcements.reset()
                         },
                     )
                 },
@@ -253,8 +277,11 @@ private fun AppRootContent(
                 statsViewModel = statsViewModel,
                 themeMode = themeMode,
                 onThemeModeChange = onThemeModeChange,
+                newYearThemeEnabled = newYearThemeEnabled,
+                onNewYearThemeEnabledChange = onNewYearThemeEnabledChange,
                 appLocale = appLocale,
-                onAppLocaleChange = onAppLocaleChange
+                onAppLocaleChange = onAppLocaleChange,
+                announcements = announcements,
             )
             UpdateCheckHost(isLoggedIn = true, http = http)
             FreeTierOnboardingHost(

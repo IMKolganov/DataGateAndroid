@@ -21,6 +21,25 @@ class VpnController(
     private val onStateChange: (VpnStatusUiState) -> Unit,
     private val getState: () -> VpnStatusUiState
 ) {
+    internal var recovery: CatalogRecovery? = null
+
+    internal fun hasPhysicalNetwork(): Boolean = runCatching {
+        val cm = activity.getSystemService(android.net.ConnectivityManager::class.java)
+        cm.allNetworks.any { network ->
+            val caps = cm.getNetworkCapabilities(network)
+            caps != null && caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_VPN) &&
+                caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        }
+    }.getOrDefault(false)
+
+    internal fun stopForRecovery() {
+        val stop = when (activeEngine()) {
+            VpnEngine.Xray -> Intent(activity, XrayVpnService::class.java).setAction(XrayVpnService.ACTION_DISCONNECT)
+            VpnEngine.OpenVpn -> Intent(activity, OpenVpn3Service::class.java).setAction(OpenVpn3Service.ACTION_DISCONNECT)
+        }
+        startServiceCompat(stop)
+    }
+
     private var isReceiverRegistered = false
     private var pendingConfigText: String? = null
     private var pendingWssLink: String? = null
@@ -94,6 +113,7 @@ class VpnController(
             prefs.edit { remove(KEY_ACTIVE_ENGINE) }
         }
         onStateChange(mapped)
+        if (!fromQuery || eventName == "CONNECTED") recovery?.status(eventName)
         VpnDebugLogger.event(
             category = "ui.status",
             action = eventName,
@@ -110,6 +130,7 @@ class VpnController(
     }
 
     fun onStart() {
+        ClientDiagnostics.resume()
         registerReceiver()
         updatePermissionState()
 
@@ -153,6 +174,8 @@ class VpnController(
     }
 
     fun onStop() {
+        ClientDiagnostics.foreground = false
+        recovery?.suspendTimer()
         if (isReceiverRegistered) {
             @Suppress("DEPRECATION")
             activity.unregisterReceiver(receiver)
@@ -197,14 +220,16 @@ class VpnController(
      * Call when a concrete server has been chosen for the upcoming VPN session (before tunnel is up).
      * Keeps [VpnStatusUiState.selectedServerId] in sync with Access / switch-server logic.
      */
-    fun notifyServerSelectedForConnection(serverId: Int, serverName: String) {
+    fun notifyServerSelectedForConnection(serverId: Int, serverName: String, persistSelection: Boolean = true) {
         prefs.edit {
             putString("selected_server_name", serverName)
             putInt(KEY_SESSION_SERVER_ID, serverId)
         }
         // Keep Access tab selection in sync (same prefs file, different key).
-        VpnServerSelectionStore.setSelectedServerId(activity, serverId)
-        VpnServerSelectionStore.setMode(activity, ServerSelectionMode.MANUAL)
+        if (persistSelection) {
+            VpnServerSelectionStore.setSelectedServerId(activity, serverId)
+            VpnServerSelectionStore.setMode(activity, ServerSelectionMode.MANUAL)
+        }
         onStateChange(
             getState().copy(
                 selectedServerName = serverName,
@@ -393,6 +418,7 @@ class VpnController(
     }
 
     fun onPermissionDenied() {
+        recovery?.finish("PermissionDenied", "PermissionDenied")
         VpnDebugLogger.w(TAG, "VPN permission denied from launcher")
         updatePermissionState()
         clearPendingConnect()
@@ -400,6 +426,8 @@ class VpnController(
     }
 
     fun requestDisconnect() {
+        recovery?.cancel()
+        clearPendingConnect()
         VpnDebugLogger.event("ui.user", "disconnect")
         pendingCommandRollback = null
         prefs.edit {
@@ -432,6 +460,7 @@ class VpnController(
     }
 
     fun requestPause() {
+        recovery?.suspendTimer()
         val current = getState()
         if (!VpnCommandContract.canRequestPauseFromUi(current)) {
             VpnDebugLogger.event(
@@ -584,6 +613,7 @@ class VpnController(
 
         try {
             startServiceCompat(intent)
+            recovery?.started()
         } catch (t: Throwable) {
             VpnDebugLogger.e(TAG, "Failed to start OpenVPN service", t)
             runCatching { configFile.delete() }
@@ -639,6 +669,7 @@ class VpnController(
 
         try {
             startServiceCompat(intent)
+            recovery?.started()
         } catch (t: Throwable) {
             VpnDebugLogger.e(TAG, "Failed to start Xray service", t)
             runCatching { configFile.delete() }
@@ -718,6 +749,7 @@ class VpnController(
     }
 
     fun showError(message: String) {
+        recovery?.finish("ConfigurationFailed", "Unknown")
         prefs.edit {
             remove("selected_server_name")
             remove(KEY_SESSION_SERVER_ID)

@@ -91,6 +91,12 @@
     <string name="theme_light">สว่าง</string>
     <string name="theme_dark">มืด</string>
     <string name="theme_system">ระบบ</string>
+    <string name="theme_new_year">ธีมปีใหม่</string>
+    <string name="theme_new_year_subtitle">เปิดอัตโนมัติในเดือนธันวาคม มกราคม และกุมภาพันธ์</string>
+    <string name="new_year_off_title">ไม่มีอารมณ์ฉลองหรือ</string>
+    <string name="new_year_off_text">ไม่มีหิมะ ไม่มีลูกบอลประดับ</string>
+    <string name="new_year_off_keep">ปิดไว้แบบนี้</string>
+    <string name="new_year_off_restore">เอาเทศกาลกลับมา</string>
     <string name="settings_device">อุปกรณ์</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">กำลังโหลด…</string>
@@ -404,6 +410,8 @@
     <string name="error_network_no_internet">ไม่มีการเชื่อมต่ออินเทอร์เน็ต ตรวจสอบเครือข่ายของคุณแล้วลองอีกครั้ง</string>
     <string name="error_network_timeout">การเชื่อมต่อหมดเวลา ลองอีกครั้ง</string>
     <string name="auth_session_expired">เซสชันหมดอายุแล้ว โปรดลงชื่อเข้าใช้อีกครั้ง</string>
+    <string name="client_outdated_title">ต้องอัปเดต</string>
+    <string name="client_outdated_message">เซิร์ฟเวอร์ไม่รองรับ DataGate เวอร์ชันนี้อีกต่อไป โปรดอัปเดตแอป</string>
     <string name="error_network_interrupted">การเชื่อมต่อเครือข่ายถูกขัดจังหวะ ลองอีกครั้ง</string>
     <string name="error_network_tls">ไม่สามารถสร้างการเชื่อมต่อที่ปลอดภัยได้ ตรวจสอบเครือข่ายหรือการตั้งค่า VPN แล้วลองอีกครั้ง</string>
     <string name="home_quick_actions_title">ความช่วยเหลือและภาษา</string>
@@ -552,4 +560,15 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">แชร์รายการแอปของคุณไหม</string>
+    <string name="installed_apps_consent_message">เพื่อแนะนำว่าควรยกเว้นแอปใดจาก VPN DataGate สามารถส่งชื่อและรหัสแพ็กเกจของแอปที่ติดตั้งบนอุปกรณ์นี้ไปยังเซิร์ฟเวอร์ DataGate ในเบื้องหลังทุกครั้งที่แอปเริ่มทำงาน รายการนี้จะเชื่อมโยงกับบัญชีของคุณ คุณปิดได้ในการตั้งค่า</string>
+    <string name="installed_apps_consent_allow">อนุญาต</string>
+    <string name="installed_apps_consent_decline">ไม่ ขอบคุณ</string>
+    <string name="installed_apps_share_switch">ส่งรายการแอปที่ติดตั้ง</string>
+    <string name="recommended_bypass_switch">ข้อยกเว้นที่แนะนำ</string>
+    <string name="recommended_bypass_summary">แอปที่ทำงานผ่าน VPN ได้ไม่ดีจะถูกเพิ่มในข้อยกเว้นโดยอัตโนมัติและเชื่อมต่อโดยตรง</string>
+    <string name="announcements_title">การแจ้งเตือน</string>
+    <string name="announcements_empty">ยังไม่มีการแจ้งเตือน</string>
+    <string name="announcements_load_failed">โหลดการแจ้งเตือนไม่สำเร็จ</string>
+    <string name="announcements_retry">ลองอีกครั้ง</string>
 </resources>

@@ -91,6 +91,12 @@
     <string name="theme_light">लाइट</string>
     <string name="theme_dark">डार्क</string>
     <string name="theme_system">सिस्टम</string>
+    <string name="theme_new_year">नए साल की थीम</string>
+    <string name="theme_new_year_subtitle">दिसंबर, जनवरी और फ़रवरी में अपने-आप चालू होती है</string>
+    <string name="new_year_off_title">जश्न का मन नहीं?</string>
+    <string name="new_year_off_text">न बर्फ़, न सजावटी गेंदें।</string>
+    <string name="new_year_off_keep">बंद ही रहने दें</string>
+    <string name="new_year_off_restore">त्योहार वापस लाएँ</string>
     <string name="settings_device">डिवाइस</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">लोड हो रहा है…</string>
@@ -404,6 +410,8 @@
     <string name="error_network_no_internet">इंटरनेट कनेक्शन नहीं है। अपना नेटवर्क जाँचें और फिर से प्रयास करें।</string>
     <string name="error_network_timeout">कनेक्शन का समय समाप्त हो गया। फिर से प्रयास करें।</string>
     <string name="auth_session_expired">आपका सत्र समाप्त हो गया है। कृपया फिर से साइन इन करें।</string>
+    <string name="client_outdated_title">अपडेट ज़रूरी है</string>
+    <string name="client_outdated_message">सर्वर अब DataGate के इस संस्करण का समर्थन नहीं करता। कृपया ऐप अपडेट करें।</string>
     <string name="error_network_interrupted">नेटवर्क कनेक्शन बाधित हो गया। फिर से प्रयास करें।</string>
     <string name="error_network_tls">सुरक्षित कनेक्शन स्थापित नहीं हो सका। अपना नेटवर्क या VPN सेटिंग्स जाँचें और फिर से प्रयास करें।</string>
     <string name="home_quick_actions_title">सहायता और भाषा</string>
@@ -552,4 +560,15 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">अपनी ऐप सूची साझा करें?</string>
+    <string name="installed_apps_consent_message">VPN से किन ऐप्स को बाहर रखना है, यह सुझाने के लिए DataGate हर बार ऐप शुरू होने पर इस डिवाइस पर इंस्टॉल ऐप्स के नाम और पैकेज आईडी बैकग्राउंड में DataGate सर्वर पर भेज सकता है। सूची आपके खाते से जुड़ी होती है। आप इसे सेटिंग्स में बंद कर सकते हैं।</string>
+    <string name="installed_apps_consent_allow">अनुमति दें</string>
+    <string name="installed_apps_consent_decline">नहीं, धन्यवाद</string>
+    <string name="installed_apps_share_switch">इंस्टॉल ऐप्स की सूची भेजें</string>
+    <string name="recommended_bypass_switch">सुझाए गए अपवाद</string>
+    <string name="recommended_bypass_summary">VPN पर ठीक से न चलने वाले ऐप अपने आप अपवादों में जोड़ दिए जाते हैं और सीधे कनेक्ट होते हैं।</string>
+    <string name="announcements_title">सूचनाएं</string>
+    <string name="announcements_empty">अभी कोई सूचना नहीं है।</string>
+    <string name="announcements_load_failed">सूचनाएं लोड नहीं हो सकीं।</string>
+    <string name="announcements_retry">फिर कोशिश करें</string>
 </resources>

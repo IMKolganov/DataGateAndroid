@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Temă de Anul Nou</string>
+    <string name="theme_new_year_subtitle">Se activează automat în decembrie, ianuarie și februarie</string>
+    <string name="new_year_off_title">Fără chef de sărbătoare?</string>
+    <string name="new_year_off_text">Fără zăpadă, fără globuri.</string>
+    <string name="new_year_off_keep">Lasă oprit</string>
+    <string name="new_year_off_restore">Adu sărbătoarea înapoi</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>
@@ -422,6 +428,8 @@ Poți deschide pagina versiunii sau descărca APK-ul.</string>
     <string name="error_network_no_internet">Nu există conexiune la internet. Verifică rețeaua și încearcă din nou.</string>
     <string name="error_network_timeout">Conexiunea a expirat. Încearcă din nou.</string>
     <string name="auth_session_expired">Sesiunea a expirat. Conectează-te din nou.</string>
+    <string name="client_outdated_title">Actualizare necesară</string>
+    <string name="client_outdated_message">Această versiune DataGate nu mai este acceptată de server. Actualizează aplicația.</string>
     <string name="error_network_interrupted">Conexiunea la rețea a fost întreruptă. Încearcă din nou.</string>
     <string name="error_network_tls">Nu s-a putut stabili o conexiune securizată. Verifică rețeaua sau setările VPN și încearcă din nou.</string>
     <string name="home_quick_actions_title">Ajutor și limbă</string>
@@ -570,4 +578,15 @@ Poți deschide pagina versiunii sau descărca APK-ul.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Partajați lista de aplicații?</string>
+    <string name="installed_apps_consent_message">Pentru a recomanda ce aplicații să excludeți din VPN, DataGate poate trimite serverului DataGate, în fundal la fiecare pornire, numele și ID-urile de pachet ale aplicațiilor instalate pe acest dispozitiv. Lista este asociată contului dvs. Puteți dezactiva opțiunea din Setări.</string>
+    <string name="installed_apps_consent_allow">Permite</string>
+    <string name="installed_apps_consent_decline">Nu, mulțumesc</string>
+    <string name="installed_apps_share_switch">Trimite lista aplicațiilor instalate</string>
+    <string name="recommended_bypass_switch">Excluderi recomandate</string>
+    <string name="recommended_bypass_summary">Aplicațiile care funcționează prost prin VPN sunt adăugate automat la excluderi și se conectează direct.</string>
+    <string name="announcements_title">Notificări</string>
+    <string name="announcements_empty">Încă nu există notificări.</string>
+    <string name="announcements_load_failed">Notificările nu au putut fi încărcate.</string>
+    <string name="announcements_retry">Reîncearcă</string>
 </resources>

@@ -91,6 +91,12 @@
     <string name="theme_light">Sáng</string>
     <string name="theme_dark">Tối</string>
     <string name="theme_system">Hệ thống</string>
+    <string name="theme_new_year">Giao diện năm mới</string>
+    <string name="theme_new_year_subtitle">Tự động bật vào tháng 12, tháng 1 và tháng 2</string>
+    <string name="new_year_off_title">Không có hứng đón Tết?</string>
+    <string name="new_year_off_text">Không tuyết, không quả châu.</string>
+    <string name="new_year_off_keep">Cứ để tắt</string>
+    <string name="new_year_off_restore">Đưa không khí lễ hội trở lại</string>
     <string name="settings_device">Thiết bị</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">Đang tải…</string>
@@ -404,6 +410,8 @@ Bạn có thể mở trang phát hành hoặc tải APK.</string>
     <string name="error_network_no_internet">Không có kết nối internet. Kiểm tra mạng của bạn và thử lại.</string>
     <string name="error_network_timeout">Kết nối đã hết thời gian chờ. Thử lại.</string>
     <string name="auth_session_expired">Phiên đã hết hạn. Vui lòng đăng nhập lại.</string>
+    <string name="client_outdated_title">Cần cập nhật</string>
+    <string name="client_outdated_message">Máy chủ không còn hỗ trợ phiên bản DataGate này. Vui lòng cập nhật ứng dụng.</string>
     <string name="error_network_interrupted">Kết nối mạng đã bị ngắt. Thử lại.</string>
     <string name="error_network_tls">Không thể thiết lập kết nối an toàn. Kiểm tra mạng hoặc cài đặt VPN và thử lại.</string>
     <string name="home_quick_actions_title">Trợ giúp &amp; ngôn ngữ</string>
@@ -552,4 +560,15 @@ Bạn có thể mở trang phát hành hoặc tải APK.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Chia sẻ danh sách ứng dụng của bạn?</string>
+    <string name="installed_apps_consent_message">Để đề xuất những ứng dụng nên loại khỏi VPN, DataGate có thể gửi tên và mã gói của các ứng dụng đã cài trên thiết bị này đến máy chủ DataGate, chạy nền mỗi khi ứng dụng khởi động. Danh sách được liên kết với tài khoản của bạn. Bạn có thể tắt trong phần Cài đặt.</string>
+    <string name="installed_apps_consent_allow">Cho phép</string>
+    <string name="installed_apps_consent_decline">Không, cảm ơn</string>
+    <string name="installed_apps_share_switch">Gửi danh sách ứng dụng đã cài</string>
+    <string name="recommended_bypass_switch">Ngoại lệ đề xuất</string>
+    <string name="recommended_bypass_summary">Các ứng dụng hoạt động kém qua VPN được tự động thêm vào ngoại lệ và kết nối trực tiếp.</string>
+    <string name="announcements_title">Thông báo</string>
+    <string name="announcements_empty">Chưa có thông báo nào.</string>
+    <string name="announcements_load_failed">Không tải được thông báo.</string>
+    <string name="announcements_retry">Thử lại</string>
 </resources>

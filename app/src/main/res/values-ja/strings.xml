@@ -91,6 +91,12 @@
     <string name="theme_light">ライト</string>
     <string name="theme_dark">ダーク</string>
     <string name="theme_system">システム</string>
+    <string name="theme_new_year">お正月テーマ</string>
+    <string name="theme_new_year_subtitle">12月・1月・2月に自動でオンになります</string>
+    <string name="new_year_off_title">お祝い気分じゃない？</string>
+    <string name="new_year_off_text">雪も飾り玉もなし。</string>
+    <string name="new_year_off_keep">このままにする</string>
+    <string name="new_year_off_restore">お祝いを戻す</string>
     <string name="settings_device">デバイス</string>
     <string name="settings_installation_id">InstallationId</string>
     <string name="settings_loading">読み込み中…</string>
@@ -404,6 +410,8 @@
     <string name="error_network_no_internet">インターネットに接続していません。ネットワークを確認して再試行してください。</string>
     <string name="error_network_timeout">接続がタイムアウトしました。再試行してください。</string>
     <string name="auth_session_expired">セッションの有効期限が切れました。もう一度サインインしてください。</string>
+    <string name="client_outdated_title">アップデートが必要です</string>
+    <string name="client_outdated_message">このバージョンの DataGate はサーバーでサポートされなくなりました。アプリをアップデートしてください。</string>
     <string name="error_network_interrupted">ネットワーク接続が中断されました。再試行してください。</string>
     <string name="error_network_tls">安全な接続を確立できませんでした。ネットワークまたは VPN の設定を確認して再試行してください。</string>
     <string name="home_quick_actions_title">ヘルプと言語</string>
@@ -552,4 +560,15 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">アプリ一覧を共有しますか？</string>
+    <string name="installed_apps_consent_message">VPN から除外するアプリを提案するために、DataGate はアプリの起動のたびに、このデバイスにインストールされているアプリの名前とパッケージ ID をバックグラウンドで DataGate サーバーに送信できます。一覧はお使いのアカウントに関連付けられます。この機能は設定でオフにできます。</string>
+    <string name="installed_apps_consent_allow">許可する</string>
+    <string name="installed_apps_consent_decline">許可しない</string>
+    <string name="installed_apps_share_switch">インストール済みアプリの一覧を送信</string>
+    <string name="recommended_bypass_switch">おすすめの除外設定</string>
+    <string name="recommended_bypass_summary">VPN 経由では正しく動作しにくいアプリは自動的に除外に追加され、直接接続します。</string>
+    <string name="announcements_title">お知らせ</string>
+    <string name="announcements_empty">お知らせはまだありません。</string>
+    <string name="announcements_load_failed">お知らせを読み込めませんでした。</string>
+    <string name="announcements_retry">再試行</string>
 </resources>

@@ -24,4 +24,5 @@ data class OpenVpnServerV2Dto(
      * Optional classic DNS from catalog list (Xray connect uses issued profile JSON instead).
      */
     val dnsServers: List<String> = emptyList(),
+    val isDisabled: Boolean = false,
 )

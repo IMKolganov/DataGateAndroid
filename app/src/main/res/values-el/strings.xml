@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Πρωτοχρονιάτικο θέμα</string>
+    <string name="theme_new_year_subtitle">Ενεργοποιείται αυτόματα τον Δεκέμβριο, τον Ιανουάριο και τον Φεβρουάριο</string>
+    <string name="new_year_off_title">Χωρίς γιορτή;</string>
+    <string name="new_year_off_text">Ούτε χιόνι ούτε μπάλες.</string>
+    <string name="new_year_off_keep">Ας μείνει κλειστό</string>
+    <string name="new_year_off_restore">Φέρε πίσω τη γιορτή</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>
@@ -422,6 +428,8 @@
     <string name="error_network_no_internet">Δεν υπάρχει σύνδεση στο διαδίκτυο. Ελέγξτε το δίκτυό σας και δοκιμάστε ξανά.</string>
     <string name="error_network_timeout">Η σύνδεση έληξε (timeout). Δοκιμάστε ξανά.</string>
     <string name="auth_session_expired">Η συνεδρία έληξε. Συνδεθείτε ξανά.</string>
+    <string name="client_outdated_title">Απαιτείται ενημέρωση</string>
+    <string name="client_outdated_message">Αυτή η έκδοση του DataGate δεν υποστηρίζεται πλέον από τον διακομιστή. Ενημερώστε την εφαρμογή.</string>
     <string name="error_network_interrupted">Η σύνδεση δικτύου διακόπηκε. Δοκιμάστε ξανά.</string>
     <string name="error_network_tls">Δεν ήταν δυνατή η δημιουργία ασφαλούς σύνδεσης. Ελέγξτε το δίκτυο ή τις ρυθμίσεις VPN και δοκιμάστε ξανά.</string>
     <string name="home_quick_actions_title">Βοήθεια και γλώσσα</string>
@@ -570,4 +578,15 @@
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Κοινοποίηση της λίστας εφαρμογών;</string>
+    <string name="installed_apps_consent_message">Για να προτείνει ποιες εφαρμογές να εξαιρεθούν από το VPN, το DataGate μπορεί να στέλνει στον διακομιστή DataGate, στο παρασκήνιο σε κάθε εκκίνηση, τα ονόματα και τα αναγνωριστικά πακέτων των εφαρμογών που είναι εγκατεστημένες σε αυτήν τη συσκευή. Η λίστα συνδέεται με τον λογαριασμό σας. Μπορείτε να το απενεργοποιήσετε στις Ρυθμίσεις.</string>
+    <string name="installed_apps_consent_allow">Να επιτρέπεται</string>
+    <string name="installed_apps_consent_decline">Όχι, ευχαριστώ</string>
+    <string name="installed_apps_share_switch">Αποστολή λίστας εγκατεστημένων εφαρμογών</string>
+    <string name="recommended_bypass_switch">Προτεινόμενες εξαιρέσεις</string>
+    <string name="recommended_bypass_summary">Οι εφαρμογές που δεν λειτουργούν καλά μέσω VPN προστίθενται αυτόματα στις εξαιρέσεις και συνδέονται απευθείας.</string>
+    <string name="announcements_title">Ειδοποιήσεις</string>
+    <string name="announcements_empty">Δεν υπάρχουν ακόμη ειδοποιήσεις.</string>
+    <string name="announcements_load_failed">Δεν ήταν δυνατή η φόρτωση των ειδοποιήσεων.</string>
+    <string name="announcements_retry">Επανάληψη</string>
 </resources>

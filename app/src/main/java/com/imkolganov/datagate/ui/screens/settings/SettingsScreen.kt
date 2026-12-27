@@ -1,5 +1,8 @@
 package com.imkolganov.datagate.ui.screens.settings
 
+import com.imkolganov.datagate.ui.theme.newYearHat
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.imkolganov.datagate.ui.theme.NewYearGrumpDialog
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -50,6 +53,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -96,6 +100,8 @@ import com.imkolganov.datagate.vpn.IpListStatus
 import com.imkolganov.datagate.vpn.IpListUpdateFrequency
 import com.imkolganov.datagate.vpn.LocalBridgePortPool
 import com.imkolganov.datagate.vpn.LocalBridgePortPreferences
+import com.imkolganov.datagate.apps.InstalledAppsConsentStore
+import com.imkolganov.datagate.apps.RecommendedBypassStore
 import com.imkolganov.datagate.vpn.SplitTunnelStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -116,6 +122,8 @@ fun SettingsScreen(
     onLogout: () -> Unit,
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    newYearThemeEnabled: Boolean = true,
+    onNewYearThemeEnabledChange: (Boolean) -> Unit = {},
     appLocale: AppLocale,
     onAppLocaleChange: (AppLocale) -> Unit,
     primaryFocusRequester: androidx.compose.ui.focus.FocusRequester? = null,
@@ -152,6 +160,9 @@ fun SettingsScreen(
     var cidrListsEnabledMain by remember { mutableStateOf(true) }
     var splitTunnelEnabledMain by remember { mutableStateOf(false) }
     var splitTunnelAppCount by remember { mutableStateOf(0) }
+    val installedAppsConsentFlow = remember(context) { InstalledAppsConsentStore.consent(context) }
+    val installedAppsConsent by installedAppsConsentFlow.collectAsState()
+    val recommendationsRevision by RecommendedBypassStore.revision.collectAsState()
     var bridgePoolStartText by remember { mutableStateOf(LocalBridgePortPool.DEFAULT_POOL_START.toString()) }
     var bridgePoolEndText by remember { mutableStateOf(LocalBridgePortPool.DEFAULT_POOL_END.toString()) }
     var bridgePortsSavedVisible by remember { mutableStateOf(false) }
@@ -191,7 +202,7 @@ fun SettingsScreen(
         }
     }
 
-    LaunchedEffect(showSplitTunnelSettings) {
+    LaunchedEffect(showSplitTunnelSettings, recommendationsRevision) {
         if (!showSplitTunnelSettings) {
             val appCtx = context.applicationContext
             val splitTunnel = withContext(Dispatchers.IO) { SplitTunnelStore.getSettings(appCtx) }
@@ -285,6 +296,16 @@ fun SettingsScreen(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+                var showNewYearGrump by rememberSaveable { mutableStateOf(false) }
+                if (showNewYearGrump) {
+                    NewYearGrumpDialog(
+                        onKeepOff = { showNewYearGrump = false },
+                        onRestore = {
+                            showNewYearGrump = false
+                            onNewYearThemeEnabledChange(true)
+                        }
+                    )
+                }
                 Text(stringResource(R.string.settings_appearance), style = MaterialTheme.typography.titleMedium)
                 Text(
                     stringResource(R.string.settings_appearance_subtitle),
@@ -310,6 +331,27 @@ fun SettingsScreen(
                         selected = themeMode == ThemeMode.SYSTEM,
                         onClick = { onThemeModeChange(ThemeMode.SYSTEM) },
                         label = { Text(stringResource(R.string.theme_system)) }
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(stringResource(R.string.theme_new_year), style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            stringResource(R.string.theme_new_year_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = newYearThemeEnabled,
+                        onCheckedChange = { enabled ->
+                            onNewYearThemeEnabledChange(enabled)
+                            showNewYearGrump = !enabled
+                        }
                     )
                 }
             }
@@ -427,6 +469,60 @@ fun SettingsScreen(
                                 }
                             }
                         }
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp)
+                    ) {
+                        Text(
+                            stringResource(R.string.recommended_bypass_switch),
+                            style = MaterialTheme.typography.titleSmall
+                        )
+                        Text(
+                            stringResource(R.string.recommended_bypass_summary),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    // Reading the revision recomposes the switch after a change.
+                    val recommendationsEnabled = remember(recommendationsRevision) {
+                        RecommendedBypassStore.isEnabled(context)
+                    }
+                    Switch(
+                        checked = recommendationsEnabled,
+                        onCheckedChange = { RecommendedBypassStore.setEnabled(context, it) }
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp)
+                    ) {
+                        Text(
+                            stringResource(R.string.installed_apps_share_switch),
+                            style = MaterialTheme.typography.titleSmall
+                        )
+                        Text(
+                            stringResource(R.string.installed_apps_consent_message),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = installedAppsConsent == true,
+                        onCheckedChange = { InstalledAppsConsentStore.setConsent(context, it) }
                     )
                 }
                 TextButton(onClick = { showSplitTunnelSettings = true }) {
@@ -1902,6 +1998,7 @@ private fun SessionLogoutCard(
             Button(
                 onClick = { showLogoutConfirm = true },
                 modifier = Modifier
+                    .newYearHat()
                     .fillMaxWidth()
                     .then(
                         if (primaryFocusRequester != null) {

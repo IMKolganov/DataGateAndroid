@@ -101,6 +101,12 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_system">System</string>
+    <string name="theme_new_year">Jaungada motīvs</string>
+    <string name="theme_new_year_subtitle">Automātiski ieslēdzas decembrī, janvārī un februārī</string>
+    <string name="new_year_off_title">Nav svētku noskaņas?</string>
+    <string name="new_year_off_text">Ne sniega, ne bumbu.</string>
+    <string name="new_year_off_keep">Atstāt izslēgtu</string>
+    <string name="new_year_off_restore">Atgriezt svētkus</string>
 
     <string name="settings_device">Device</string>
     <string name="settings_installation_id">InstallationId</string>
@@ -422,6 +428,8 @@ Varat atvērt laidiena lapu vai lejupielādēt APK.</string>
     <string name="error_network_no_internet">Nav interneta savienojuma. Pārbaudiet tīklu un mēģiniet vēlreiz.</string>
     <string name="error_network_timeout">Iestājās savienojuma noildze. Mēģiniet vēlreiz.</string>
     <string name="auth_session_expired">Sesija ir beigusies. Lūdzu, piesakieties vēlreiz.</string>
+    <string name="client_outdated_title">Nepieciešams atjauninājums</string>
+    <string name="client_outdated_message">Serveris vairs neatbalsta šo DataGate versiju. Lūdzu, atjauniniet lietotni.</string>
     <string name="error_network_interrupted">Tīkla savienojums tika pārtraukts. Mēģiniet vēlreiz.</string>
     <string name="error_network_tls">Nevarēja izveidot drošu savienojumu. Pārbaudiet tīklu vai VPN iestatījumus un mēģiniet vēlreiz.</string>
     <string name="home_quick_actions_title">Palīdzība un valoda</string>
@@ -570,4 +578,15 @@ Varat atvērt laidiena lapu vai lejupielādēt APK.</string>
     <string name="profiles_error_not_found">Profile not found</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Cannot connect to Xray profile “%1$s” in this app version.</string>
+    <string name="installed_apps_consent_title">Vai kopīgot lietotņu sarakstu?</string>
+    <string name="installed_apps_consent_message">Lai ieteiktu, kuras lietotnes izslēgt no VPN, DataGate katrā palaišanas reizē fonā var nosūtīt uz DataGate serveri šajā ierīcē instalēto lietotņu nosaukumus un pakotņu ID. Saraksts ir saistīts ar jūsu kontu. To var izslēgt iestatījumos.</string>
+    <string name="installed_apps_consent_allow">Atļaut</string>
+    <string name="installed_apps_consent_decline">Nē, paldies</string>
+    <string name="installed_apps_share_switch">Sūtīt instalēto lietotņu sarakstu</string>
+    <string name="recommended_bypass_switch">Ieteicamie izņēmumi</string>
+    <string name="recommended_bypass_summary">Lietotnes, kas slikti darbojas caur VPN, tiek automātiski pievienotas izņēmumiem un savienojas tieši.</string>
+    <string name="announcements_title">Paziņojumi</string>
+    <string name="announcements_empty">Paziņojumu vēl nav.</string>
+    <string name="announcements_load_failed">Neizdevās ielādēt paziņojumus.</string>
+    <string name="announcements_retry">Mēģināt vēlreiz</string>
 </resources>

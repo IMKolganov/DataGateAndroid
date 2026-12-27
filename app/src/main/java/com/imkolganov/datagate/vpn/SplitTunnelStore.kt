@@ -38,6 +38,9 @@ object SplitTunnelStore {
         prefs(context).edit { putBoolean(KEY_ENABLED, enabled) }
     }
 
+    /** False until the on/off switch has been set on this device, by the user or by the app. */
+    fun hasEnabledChoice(context: Context): Boolean = prefs(context).contains(KEY_ENABLED)
+
     fun setBypassPackages(context: Context, packages: Collection<String>) {
         val sanitized = SplitTunnelPolicy.sanitizePackages(packages, context.packageName)
         prefs(context).edit {

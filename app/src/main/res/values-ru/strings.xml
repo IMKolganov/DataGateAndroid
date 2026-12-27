@@ -185,6 +185,12 @@
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
     <string name="theme_system">Системная</string>
+    <string name="theme_new_year">Новогодняя тема</string>
+    <string name="theme_new_year_subtitle">Включается сама в декабре, январе и феврале</string>
+    <string name="new_year_off_title">Без праздника?</string>
+    <string name="new_year_off_text">Ни снега, ни шаров.</string>
+    <string name="new_year_off_keep">Пусть так</string>
+    <string name="new_year_off_restore">Вернуть праздник</string>
 
     <string name="settings_device">Устройство</string>
     <string name="settings_installation_id">InstallationId</string>
@@ -365,6 +371,8 @@
     <string name="error_network_no_internet">Нет подключения к интернету. Проверьте сеть и попробуйте снова.</string>
     <string name="error_network_timeout">Истекло время ожидания соединения. Попробуйте снова.</string>
     <string name="auth_session_expired">Сессия истекла. Войдите снова.</string>
+    <string name="client_outdated_title">Требуется обновление</string>
+    <string name="client_outdated_message">Эта версия DataGate больше не поддерживается сервером. Обновите приложение.</string>
     <string name="error_network_interrupted">Сетевое соединение было прервано. Попробуйте снова.</string>
     <string name="error_network_tls">Не удалось установить безопасное соединение. Проверьте сеть или настройки VPN и попробуйте снова.</string>
 
@@ -569,4 +577,15 @@
     <string name="profiles_error_not_found">Профиль не найден</string>
     <string name="profiles_error_xray_unavailable">libXray is not included in this build. Rebuild with app/libs/libxray.aar.</string>
     <string name="profiles_error_xray_not_supported">Нельзя подключиться к профилю Xray «%1$s» в этой версии приложения.</string>
+    <string name="installed_apps_consent_title">Передавать список приложений?</string>
+    <string name="installed_apps_consent_message">Чтобы подсказывать, какие приложения исключить из VPN, DataGate может в фоне при каждом запуске отправлять на сервер DataGate названия и идентификаторы пакетов приложений, установленных на этом устройстве. Список привязан к вашему аккаунту. Это можно отключить в настройках.</string>
+    <string name="installed_apps_consent_allow">Разрешить</string>
+    <string name="installed_apps_consent_decline">Не нужно</string>
+    <string name="installed_apps_share_switch">Отправлять список приложений</string>
+    <string name="recommended_bypass_switch">Рекомендуемые исключения</string>
+    <string name="recommended_bypass_summary">Приложения, которые плохо работают через VPN, добавляются в исключения автоматически и подключаются напрямую.</string>
+    <string name="announcements_title">Уведомления</string>
+    <string name="announcements_empty">Уведомлений пока нет.</string>
+    <string name="announcements_load_failed">Не удалось загрузить уведомления.</string>
+    <string name="announcements_retry">Повторить</string>
 </resources>
